@@ -45,6 +45,7 @@ export const SAY = {
   hold:        "Now hold the pose and breathe slowly.",
   wellDone:    "Well done!",
   relax:       "Now slowly come out of the pose and relax.",
+  newBest:     "That's a new personal best!",
 
   // A flow (Surya Namaskar)
   roundComplete: "Round complete.",
@@ -72,6 +73,15 @@ export function roundStart(round, total, leg) {
     return "Round " + round + " of " + total + ".";
   }
   return "Round " + round + " of " + total + ". This round you step back with your " + leg + " leg.";
+}
+
+// The result screen (shown as text; badgeSay is also spoken)
+export function lastTimeText(score) {
+  return "Last time: " + score;
+}
+
+export function badgeSay(title) {
+  return "You earned a new badge: " + title + ".";
 }
 
 // A position with its own hold, in a flow like the morning flow
@@ -129,9 +139,9 @@ export function allSentences(poses, holdSeconds, readySeconds) {
       for (const position of pose.positions) {
         for (const leg of ["right", "left"]) {
           const other = leg === "right" ? "left" : "right";
-          texts.push(position.say.split("{leg}").join(leg).split("{other leg}").join(other));
+          texts.push(String(position.say || "").split("{leg}").join(leg).split("{other leg}").join(other));
         }
-        checks = checks.concat(position.checks);
+        checks = checks.concat(position.checks || []);
       }
     } else {
       texts.push(heldFor(pose, holdSeconds));

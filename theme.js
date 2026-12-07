@@ -12,12 +12,15 @@
 // (section 20) swaps the colours for dark mode.
 //
 // Controls that use it:
-//   • any button with data-theme-toggle (the ☀️/🌙 button on the home screen)
+//   • any button with data-theme-toggle (the sun / moon button on the home screen)
 //   • radio buttons named "theme" (Auto / Light / Dark on the Settings page)
 // =============================================================
 
 (function () {
   var SAVE_NAME = "yogaBuddyTheme";
+  var ICON_START = '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+  var SUN_ICON = ICON_START + '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+  var MOON_ICON = ICON_START + '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
   var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
   // "auto", "light" or "dark"
@@ -52,7 +55,7 @@
     // this file: it is always dark.)
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", theme === "dark" ? "#101917" : "#FBF8F3");
+      meta.setAttribute("content", theme === "dark" ? "#1A1815" : "#F4EEE3");
     }
     updateControls();
   }
@@ -76,7 +79,8 @@
     var buttons = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < buttons.length; i++) {
       var next = theme === "dark" ? "light" : "dark";
-      buttons[i].textContent = theme === "dark" ? "☀️" : "🌙";
+      // A line icon (sun or moon), not an emoji
+      buttons[i].innerHTML = theme === "dark" ? SUN_ICON : MOON_ICON;
       buttons[i].setAttribute("aria-label", "Switch to " + next + " mode");
       buttons[i].setAttribute("title", "Switch to " + next + " mode");
     }
@@ -124,5 +128,22 @@
     if (event.key === SAVE_NAME) {
       apply();
     }
+  });
+})();
+
+// iPhones keep a fixed bottom bar on screen above the keyboard, where it
+// can cover the box you're typing in, so the tab bar hides while you type.
+(function hideTabBarWhileTyping() {
+  function typingIn(target) {
+    return !!target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) &&
+      !/^(checkbox|radio|range|button|submit)$/.test(target.type || "");
+  }
+  document.addEventListener("focusin", function (event) {
+    if (typingIn(event.target)) {
+      document.documentElement.classList.add("typing");
+    }
+  });
+  document.addEventListener("focusout", function () {
+    document.documentElement.classList.remove("typing");
   });
 })();

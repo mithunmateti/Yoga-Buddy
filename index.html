@@ -7,7 +7,7 @@
   <title>Yoga Buddy</title>
 
   <!-- So it looks and opens like an app when added to a phone's home screen -->
-  <meta name="theme-color" content="#FAF7F2">
+  <meta name="theme-color" content="#F4EEE3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Yoga Buddy">
@@ -15,17 +15,15 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="icon" href="images/favicon.png">
-  <!-- Load the logo first, so it is ready for the opening animation -->
-  <link rel="preload" as="image" href="images/icon-512.png">
-
-  <!-- Plus Jakarta Sans font from Google Fonts -->
+  <!-- Fonts from Google Fonts: Young Serif (headings, numbers) and Figtree (text).
+       Plus Jakarta Sans is still used by the share-picture drawing (rewards.js). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261123b">
+  <link rel="stylesheet" href="style.css?v=20261207a">
   <!-- Light or dark mode, set before anything is drawn (theme.js) -->
-  <script src="theme.js?v=20261123b"></script>
+  <script src="theme.js?v=20261207a"></script>
 
   <!-- The opening animation only plays when the app is first opened, not
        when coming back from Settings or a pose (decided here, before anything
@@ -75,12 +73,12 @@
     }
   </script>
 </head>
-<body data-ask-later>
-  <!-- OPENING ANIMATION: the logo pops up, turns around and slides away,
-       then the app appears (style.css section 13, home.js removes it) -->
+<body data-ask-later class="has-tab-bar">
+  <!-- OPENING ANIMATION: the mark draws itself, then slides away and the
+       app appears (style.css section 13, home.js removes it) -->
   <div id="splash" class="splash" aria-hidden="true">
     <div class="splash-stage">
-      <img class="splash-logo" src="images/icon-512.png" alt="">
+      <span class="splash-logo"><svg class="brand-figure" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="8.6" r="2.3"/><path d="M16 12.2l-4.6-4.4L16 2.4l4.6 5.4-4.6 4.4"/><path d="M16 12.2v8.3M16 20.5v8.3M16 20.5l4.8 2.6-4.2 2.2"/><path d="M8.5 29.5h15"/></svg></span>
       <p class="splash-name">Yoga Buddy</p>
     </div>
   </div>
@@ -88,55 +86,72 @@
   <!-- SCREEN 0: INTRO. Shown first each time the app is opened (home.js).
        Get started → the questions (profile.js) → the home screen below. -->
   <section id="start-page" class="intro" hidden>
-    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-top">
+      <span class="intro-mark"><svg class="brand-figure" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="8.6" r="2.3"/><path d="M16 12.2l-4.6-4.4L16 2.4l4.6 5.4-4.6 4.4"/><path d="M16 12.2v8.3M16 20.5v8.3M16 20.5l4.8 2.6-4.2 2.2"/><path d="M8.5 29.5h15"/></svg></span>
+      <p class="intro-kicker">A yoga coach on your phone</p>
+    </div>
 
-    <!-- The pose photo inside an arch, like a yoga studio window -->
+    <!-- The pose photo inside an arch, like a temple doorway -->
     <div class="intro-arch" aria-hidden="true">
       <img src="images/vrikshasana.png" alt="">
     </div>
 
     <div class="intro-text">
-      <p class="intro-kicker">Your AI yoga coach</p>
       <h1>Yoga Buddy</h1>
       <p class="intro-tagline">It watches your pose through the camera, tells you what to fix, and cheers you on.</p>
     </div>
 
     <ul class="intro-features">
-      <li><span>📷</span>Camera checks your pose</li>
-      <li><span>🔊</span>A voice coach guides you</li>
-      <li><span>⭐</span>Get a score out of 100</li>
+      <li><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>The camera checks your pose</li>
+      <li><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10v4M9 7v10M13 4v16M17 8v8M21 11v2"/></svg>A voice coach guides you</li>
+      <li><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8"/></svg>You get a score out of 100</li>
     </ul>
+    <p class="intro-private">Everything stays on this phone.</p>
 
     <button id="begin-button" class="button intro-button">Get started</button>
   </section>
 
   <!-- SCREEN 1: HOME -->
-  <!-- App bar: the Yoga Buddy name on the left, the person's initial on the right -->
-  <header class="app-bar">
+  <!-- App bar: the Yoga Buddy name on the left, light/dark and the person's initial on the right -->
+  <header class="app-bar" id="top">
     <a class="brand" href="index.html">
-      <img class="brand-mark" src="images/favicon.png" alt="">
+      <span class="brand-mark"><svg class="brand-figure" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="8.6" r="2.3"/><path d="M16 12.2l-4.6-4.4L16 2.4l4.6 5.4-4.6 4.4"/><path d="M16 12.2v8.3M16 20.5v8.3M16 20.5l4.8 2.6-4.2 2.2"/><path d="M8.5 29.5h15"/></svg></span>
       <span class="brand-name">Yoga Buddy</span>
     </a>
     <div class="app-bar-actions">
-      <!-- Light / dark mode (theme.js sets the icon: 🌙 or ☀️) -->
-      <button class="icon-button theme-button" type="button" data-theme-toggle aria-label="Switch to dark mode">🌙</button>
-      <a class="icon-button settings-button" href="settings.html" aria-label="Settings">⚙︎</a>
+      <!-- Light / dark mode (theme.js draws a sun or moon icon) -->
+      <button class="icon-button theme-button" type="button" data-theme-toggle aria-label="Switch to dark mode"></button>
       <a id="avatar" class="avatar" href="settings.html" aria-label="Your profile and settings"></a>
     </div>
   </header>
 
   <main class="page home">
-    <!-- "Good evening" and "Welcome, Asha" (home.js) -->
-    <div class="home-hello">
+    <!-- "Sunday 6 December" and "Good evening, Asha" (home.js) -->
+    <div class="home-hello" id="today">
       <p id="greet-time" class="greet-time"></p>
       <h1 id="hello" class="hello">Welcome</h1>
     </div>
 
+    <!-- After 6 pm: "Your 4-day streak ends at midnight" (today.js) -->
+    <aside id="streak-risk" class="streak-risk" role="status" hidden></aside>
+
+    <!-- Today's flow: ONE big Begin button, picked for you (today.js) -->
+    <section id="today-flow" class="today-flow" aria-labelledby="today-flow-title" hidden></section>
+
+    <!-- Low on energy? Just 2 minutes and Desk reset (today.js, flows.js) -->
+    <section id="quick-row" class="quick-row" hidden></section>
+
     <!-- This week: the streak, today's minutes and Monday to Sunday (home.js, progress.js) -->
-    <div class="home-week">
-      <h2 class="section-title">Your week</h2>
-      <section id="streak" class="streak-card"></section>
-    </div>
+    <section class="home-week" aria-labelledby="week-title">
+      <h2 class="section-title" id="week-title">Your week</h2>
+      <div id="streak" class="streak-card"></div>
+    </section>
+
+    <!-- The 7-day starter: "Day 3 of 7" with 7 dots (today.js) -->
+    <section id="starter-card" class="starter-card" hidden></section>
+
+    <!-- After your first 7 days: the week in numbers, to share (today.js) -->
+    <section id="week-recap" class="week-recap" hidden></section>
 
     <!-- The tabs: on the left of a laptop screen, a row you can swipe on a
          phone (home.js). The chosen tab is kept in the web address (#basic,
@@ -144,41 +159,42 @@
          stays on the same tab. -->
     <!-- On a laptop this is a sidebar on the left edge of the screen; the
          button makes it small (just the icons) or big again (home.js) -->
+    <h2 class="section-title poses-title" id="poses">Poses</h2>
     <div id="side-bar" class="side-bar">
     <button id="side-bar-toggle" class="side-bar-toggle" type="button" aria-controls="side-tabs" aria-expanded="true" aria-label="Make the menu small">
       <span class="side-bar-arrow" aria-hidden="true">«</span><span class="side-bar-word">Hide menu</span>
     </button>
     <div id="side-tabs" class="side-tabs" role="tablist" aria-label="Kinds of yoga" aria-orientation="horizontal">
       <button id="tab-basic" class="side-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-basic" data-tab="basic">
-        <span class="tab-icon" aria-hidden="true">🧘</span>
+        <span class="tab-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v6.5M7 10l5 1.5 5-1.5M7.5 20c1.5-3 3-6 4.5-6s3 3 4.5 6M5 20h14"/></svg></span>
         <span class="tab-text"><span class="tab-long">Basic Asanas</span><span class="tab-short">Basic</span><small id="tab-basic-count"></small></span>
       </button>
       <button id="tab-standing" class="side-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-standing" data-tab="standing" tabindex="-1">
-        <span class="tab-icon" aria-hidden="true">🌳</span>
+        <span class="tab-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2"/><path d="M12 7v13M12 7l-3-4M12 7l3-4M12 13l3.5 2-3.2 1.6"/></svg></span>
         <span class="tab-text"><span class="tab-long">Standing</span><span class="tab-short">Standing</span><small id="tab-standing-count"></small></span>
       </button>
       <button id="tab-sitting" class="side-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-sitting" data-tab="sitting" tabindex="-1">
-        <span class="tab-icon" aria-hidden="true">🪷</span>
+        <span class="tab-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><path d="M12 8v7M8 11l4 1 4-1M5 19c2-2 4.5-4 7-4s5 2 7 4M4 19h16"/></svg></span>
         <span class="tab-text"><span class="tab-long">Sitting</span><span class="tab-short">Sitting</span><small id="tab-sitting-count"></small></span>
       </button>
       <button id="tab-kneeling" class="side-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-kneeling" data-tab="kneeling" tabindex="-1">
-        <span class="tab-icon" aria-hidden="true">🙇</span>
+        <span class="tab-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="4.5" r="2"/><path d="M9 7.5l1 7M10 14.5h6l1 5M10 14.5l-2 5M9 9.5l5 2.5M4 19.5h16"/></svg></span>
         <span class="tab-text"><span class="tab-long">Kneeling</span><span class="tab-short">Kneeling</span><small id="tab-kneeling-count"></small></span>
       </button>
       <button id="tab-supine" class="side-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-supine" data-tab="supine" tabindex="-1">
-        <span class="tab-icon" aria-hidden="true">🛌</span>
+        <span class="tab-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="4.5" cy="14" r="2"/><path d="M7 15h7l3-4 3 4M3 18.5h18"/></svg></span>
         <span class="tab-text"><span class="tab-long">Lying on your back</span><span class="tab-short">On your back</span><small id="tab-supine-count"></small></span>
       </button>
       <button id="tab-prone" class="side-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-prone" data-tab="prone" tabindex="-1">
-        <span class="tab-icon" aria-hidden="true">🐍</span>
+        <span class="tab-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="10.5" r="2"/><path d="M6.5 12.5l2 3h11M8.5 15.5l-1.5 3M3 18.5h18"/></svg></span>
         <span class="tab-text"><span class="tab-long">Lying on your tummy</span><span class="tab-short">On your tummy</span><small id="tab-prone-count"></small></span>
       </button>
       <button id="tab-armsupport" class="side-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-armsupport" data-tab="armsupport" tabindex="-1">
-        <span class="tab-icon" aria-hidden="true">💪</span>
+        <span class="tab-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="8" r="2"/><path d="M6.8 9.5L20 14M8 10v8.5M18 13.3v5.2M3 18.5h18"/></svg></span>
         <span class="tab-text"><span class="tab-long">On your hands</span><span class="tab-short">On your hands</span><small id="tab-armsupport-count"></small></span>
       </button>
       <button id="tab-flows" class="side-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-flows" data-tab="flows" tabindex="-1">
-        <span class="tab-icon" aria-hidden="true">☀️</span>
+        <span class="tab-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17h18"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 6v2.5M5.6 9.6l1.8 1.8M18.4 9.6l-1.8 1.8"/></svg></span>
         <span class="tab-text"><span class="tab-long">Surya Namaskar &amp; Flows</span><span class="tab-short">Flows</span><small id="tab-flows-count"></small></span>
       </button>
     </div>
@@ -187,11 +203,11 @@
     <!-- TAB 1: Basic Asanas: today's pose and the five basic poses -->
     <section id="panel-basic" class="tab-panel" role="tabpanel" aria-labelledby="tab-basic">
       <!-- Today's pose: one big card (home.js picks a different pose each day) -->
-      <h2 class="section-title">Today's pose</h2>
+      <h3 class="sub-title">Today's pose</h3>
       <a id="hero" class="hero-card"></a>
 
       <!-- The pose cards are added here by home.js -->
-      <h2 class="section-title">Basic Asanas</h2>
+      <h3 class="sub-title">The five basics</h3>
       <div id="grid-basic" class="pose-grid"></div>
     </section>
 
@@ -201,68 +217,86 @@
 
     <!-- TAB 2: Standing poses (poses-standing.js, and 4 Basic Asanas from poses.js) -->
     <section id="panel-standing" class="tab-panel" role="tabpanel" aria-labelledby="tab-standing" hidden>
-      <h2 class="section-title">Standing poses</h2>
+      <h3 class="sub-title">Standing poses</h3>
       <p class="flow-intro">Poses on your feet, in the same order as the Standing Poses chapter of the book <i>Yoga Anatomy</i>. They build balance, strong legs and good posture, and what you learn here helps every other pose. Many are done on one side: do the other side afterwards too.</p>
       <div id="grid-standing" class="pose-grid"></div>
     </section>
 
     <!-- TAB 3: Sitting poses (poses-sitting.js) -->
     <section id="panel-sitting" class="tab-panel" role="tabpanel" aria-labelledby="tab-sitting" hidden>
-      <h2 class="section-title">Sitting poses</h2>
+      <h3 class="sub-title">Sitting poses</h3>
       <p class="flow-intro">Calm poses on the floor, plus chair yoga for anyone who finds the floor hard. Put the camera low, at about the height of your chest when you sit.</p>
       <div id="grid-sitting" class="pose-grid"></div>
     </section>
 
     <!-- TAB 4: Kneeling poses (poses-kneeling.js) -->
     <section id="panel-kneeling" class="tab-panel" role="tabpanel" aria-labelledby="tab-kneeling" hidden>
-      <h2 class="section-title">Kneeling poses</h2>
+      <h3 class="sub-title">Kneeling poses</h3>
       <p class="flow-intro">Poses on your knees. Put a folded blanket under your knees if they feel the floor, and put the camera low.</p>
       <div id="grid-kneeling" class="pose-grid"></div>
     </section>
 
     <!-- TAB 5: Supine poses: lying on your back (poses-supine.js) -->
     <section id="panel-supine" class="tab-panel" role="tabpanel" aria-labelledby="tab-supine" hidden>
-      <h2 class="section-title">Lying on your back</h2>
+      <h3 class="sub-title">Lying on your back</h3>
       <p class="flow-intro">Poses lying face up (yoga books call them <b>supine</b> poses). Put the camera low, near the floor, and lie sideways to it.</p>
       <div id="grid-supine" class="pose-grid"></div>
     </section>
 
     <!-- TAB 6: Prone poses: lying on your tummy (poses-prone.js, and Cobra from poses.js) -->
     <section id="panel-prone" class="tab-panel" role="tabpanel" aria-labelledby="tab-prone" hidden>
-      <h2 class="section-title">Lying on your tummy</h2>
+      <h3 class="sub-title">Lying on your tummy</h3>
       <p class="flow-intro">Poses lying face down (yoga books call them <b>prone</b> poses). They make your back strong. Put the camera low, near the floor, and lie sideways to it.</p>
       <div id="grid-prone" class="pose-grid"></div>
     </section>
 
     <!-- TAB 7: Arm support poses: on your hands (poses-arm-support.js) -->
     <section id="panel-armsupport" class="tab-panel" role="tabpanel" aria-labelledby="tab-armsupport" hidden>
-      <h2 class="section-title">On your hands</h2>
+      <h3 class="sub-title">On your hands</h3>
       <p class="flow-intro">Poses where your hands and arms hold you up (yoga books call them <b>arm support</b> poses). They make your arms and middle strong. Put the camera low and turn sideways to it.</p>
       <div id="grid-armsupport" class="pose-grid"></div>
     </section>
 
     <!-- TAB 5: Flows: Surya Namaskar and the other flows (poses.js, flows.js) -->
     <section id="panel-flows" class="tab-panel" role="tabpanel" aria-labelledby="tab-flows" hidden>
-      <h2 class="section-title">Surya Namaskar &amp; Flows</h2>
+      <h3 class="sub-title">Surya Namaskar &amp; Flows</h3>
       <p class="flow-intro">A flow is poses one after another, like a moving yoga lesson. Yoga Buddy's voice tells you what to do next and checks each pose with the camera.</p>
       <div id="grid-flows" class="pose-grid flows"></div>
     </section>
+    <!-- Your progress: score line, how well you know each pose, badges (today.js) -->
+    <section id="progress" class="progress-section"></section>
   </main>
+
+  <!-- BOTTOM TAB BAR (reusable: copy this <nav> into another page and add
+       class="has-tab-bar" to its <body>; put aria-current="page" on that
+       page's own link). On Home, home.js scrolls to Today, Poses and
+       Progress instead of reloading the page. -->
+  <nav class="tab-bar" aria-label="Main">
+    <a class="tab-bar-item" href="index.html" data-go="today" aria-current="page"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17h18"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 6v2.5M5.6 9.6l1.8 1.8M18.4 9.6l-1.8 1.8M6 21h12"/></svg><span>Today</span></a>
+    <a class="tab-bar-item" href="index.html?go=poses" data-go="poses"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v7M6 9.5l6 1.5 6-1.5M12 14.5l-3.5 6M12 14.5l3.5 6"/></svg><span>Poses</span></a>
+    <a class="tab-bar-item" href="index.html?go=progress" data-go="progress"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19h16"/><path d="M5 15l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7h4v4"/></svg><span>Progress</span></a>
+    <a class="tab-bar-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a>
+  </nav>
 
   <!-- profile.js asks for the name, age and gender first.
        poses.js must load before home.js, because home.js uses the POSES list from it. -->
-  <script src="settings.js?v=20261123b"></script>
-  <script src="profile.js?v=20261123b"></script>
-  <script src="poses.js?v=20261123b"></script>
-  <script src="poses-standing.js?v=20261123b"></script>
-  <script src="poses-sitting.js?v=20261123b"></script>
-  <script src="poses-kneeling.js?v=20261123b"></script>
-  <script src="poses-supine.js?v=20261123b"></script>
-  <script src="poses-prone.js?v=20261123b"></script>
-  <script src="poses-arm-support.js?v=20261123b"></script>
-  <script src="flows.js?v=20261123b"></script>
-  <script src="hold-time.js?v=20261123b"></script>
-  <script src="progress.js?v=20261123b"></script>
-  <script src="home.js?v=20261123b"></script>
+  <script src="settings.js?v=20261207a"></script>
+  <script src="profile.js?v=20261207a"></script>
+  <script src="poses.js?v=20261207a"></script>
+  <script src="poses-standing.js?v=20261207a"></script>
+  <script src="poses-sitting.js?v=20261207a"></script>
+  <script src="poses-kneeling.js?v=20261207a"></script>
+  <script src="poses-supine.js?v=20261207a"></script>
+  <script src="poses-prone.js?v=20261207a"></script>
+  <script src="poses-arm-support.js?v=20261207a"></script>
+  <script src="flows.js?v=20261207a"></script>
+  <script src="hold-time.js?v=20261207a"></script>
+  <script src="progress.js?v=20261207a"></script>
+  <script src="rewards.js?v=20261207a"></script>
+  <script src="safety.js?v=20261207a"></script>
+  <script src="figure.js?v=20261207a"></script>
+  <script src="icons.js?v=20261207a"></script>
+  <script src="home.js?v=20261207a"></script>
+  <script src="today.js?v=20261207a"></script>
 </body>
 </html>

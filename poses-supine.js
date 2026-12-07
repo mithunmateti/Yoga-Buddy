@@ -32,6 +32,14 @@ POSES.push(
     image: "images/setubandhasana.webp",
     view: "side",
     camera: "Put the camera low, near the floor, and lie sideways to it.",
+    // Care notes for the "Look after my body" setting (safety.js reads these)
+    cautions: [
+      { limit: "neck", level: "care", text: "Keep your head still on the floor." },
+      { limit: "back", level: "care", text: "Lift only a little. Keep your knees over your ankles." },
+      { limit: "pregnancy", level: "care", text: "Prop your upper back on pillows after the first 3 months." },
+      { limit: "bloodpressure", level: "care", text: "Come down slowly." },
+      { limit: "knee", level: "care", text: "Keep your knees pointing straight ahead." }
+    ],
     safety: "Keep your neck still and your head on the floor. Skip it or lift only a little if your neck or back hurts.",
     steps: [
       { text: "Lie on your back, sideways to the camera.",           waitFor: [] },

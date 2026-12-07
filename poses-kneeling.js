@@ -32,6 +32,11 @@ POSES.push(
     image: "images/vajrasana.webp",
     view: "side",
     camera: "Put the camera low, about chest height when you sit, and 2 metres away.",
+    // Care notes for the "Look after my body" setting (safety.js reads these)
+    cautions: [
+      { limit: "knee", level: "care", text: "Put a blanket under your knees or between your heels and hips." },
+      { limit: "pregnancy", level: "care", text: "Keep your knees a little apart." }
+    ],
     safety: "Put a folded blanket under your knees or between your heels and hips if it feels uncomfortable. Skip it if you have knee or ankle pain.",
     steps: [
       { text: "Kneel on the floor, sideways to the camera.",       waitFor: [] },

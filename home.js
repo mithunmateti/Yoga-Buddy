@@ -5,15 +5,29 @@
 // opens that pose's guide.
 // =============================================================
 
-// "Good evening" and "Welcome, Asha" at the top, and Asha's initial in the corner
-function showHello() {
-  const hour = new Date().getHours();
-  document.getElementById("greet-time").textContent =
-    hour < 12 ? "Good morning ☀️" : hour < 17 ? "Good afternoon 🌤️" : "Good evening 🌙";
+// A line icon from icons.js, or nothing if that file is missing
+function homeIcon(name, label) {
+  return typeof ybIcon === "function" ? ybIcon(name, label) : "";
+}
 
+// "Sunday 6 December" and "Good evening, Asha" at the top, and Asha's initial in the corner
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function showHello() {
+  const now = new Date();
+  const hour = now.getHours();
+  document.getElementById("greet-time").textContent =
+    DAY_NAMES[now.getDay()] + " " + now.getDate() + " " + MONTH_NAMES[now.getMonth()];
+
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const name = window.yogaProfile ? window.yogaProfile.name : "";
-  document.getElementById("hello").textContent = name ? "Welcome, " + name : "Welcome";
-  document.getElementById("avatar").textContent = name ? name[0].toUpperCase() : "🙂";
+  document.getElementById("hello").textContent = name ? greeting + ", " + name + "." : greeting + ".";
+  const avatar = document.getElementById("avatar");
+  if (name) {
+    avatar.textContent = name[0].toUpperCase();
+  } else {
+    avatar.innerHTML = homeIcon("settings");
+  }
 }
 showHello();
 document.addEventListener("profilechange", showHello);
@@ -30,16 +44,16 @@ function goalPicker() {
   const markAt = (recommended - GOAL_MIN) / (GOAL_MAX - GOAL_MIN);   // 0 to 1 along the bar
   return `
     <div class="goal-picker">
-      <p class="goal-title">🎯 ${chosenGoal() ? "Change your daily goal" : "Choose your daily goal"}</p>
-      <p class="goal-hint">Practise this long each day to keep your streak. ⭐ We recommend <b>${goalText(recommended)}</b>. ${recommendedReason()}</p>
+      <p class="goal-title">${chosenGoal() ? "Change your daily goal" : "Choose your daily goal"}</p>
+      <p class="goal-hint">Practise this long each day to keep your streak. We suggest <b>${goalText(recommended)}</b>. ${recommendedReason()}</p>
       <p class="goal-value" id="goal-value">${goalText(value)}</p>
       <div class="goal-slider-wrap">
         <input id="goal-slider" class="goal-slider" type="range" min="${GOAL_MIN}" max="${GOAL_MAX}" step="${GOAL_STEP}" value="${value}" aria-label="Daily goal in minutes">
-        <span class="goal-mark" style="left: calc(15px + (100% - 30px) * ${markAt})" title="Recommended">⭐</span>
+        <span class="goal-mark" style="left: calc(14px + (100% - 28px) * ${markAt})" title="Suggested"><span class="visually-hidden">Suggested</span></span>
       </div>
       <div class="goal-scale"><span>${GOAL_MIN} min</span><span>45 min</span><span>1 h 30</span></div>
       <div class="goal-actions">
-        <button type="button" class="button small-button secondary-button goal-use-best">⭐ Use ${goalText(recommended)}</button>
+        <button type="button" class="button small-button secondary-button goal-use-best">Use ${goalText(recommended)}</button>
         <button type="button" class="button small-button goal-save">Set goal</button>
       </div>
     </div>`;
@@ -60,28 +74,34 @@ function showStreak() {
     if (day.allFive) classes.push("all-five");
     if (day.isToday) classes.push("today");
     if (day.isFuture) classes.push("future");
-    const mark = day.allFive ? "⭐" : day.practised ? "✓" : "";
-    return `<li class="${classes.join(" ")}"><span class="week-dot">${mark}</span>${day.letter}</li>`;
+    const mark = day.allFive ? homeIcon("star") : day.practised ? homeIcon("check") : "";
+    const said = day.allFive ? ", all five basics" : day.practised ? ", done" : "";
+    return `<li class="${classes.join(" ")}"><span class="week-dot">${mark}</span><span class="week-letter">${day.letter}</span><span class="visually-hidden">${said}</span></li>`;
   }).join("");
+
+  // Settings → "Show my streak": when it is off, the big number is hidden
+  let streakShown = true;
+  try {
+    streakShown = typeof getSetting !== "function" || getSetting("showStreak") !== false;
+  } catch (error) {
+    streakShown = true;
+  }
 
   document.getElementById("streak").innerHTML = `
     <div class="streak-top">
-      <div class="streak-count">
-        <span class="streak-flame" aria-hidden="true">🔥</span>
-        <div>
-          <p class="streak-number">${streak}</p>
-          <p class="streak-label">day${streak === 1 ? "" : "s"} in a row</p>
-        </div>
+      <div class="streak-count"${streakShown ? "" : " hidden"}>
+        <p class="streak-number">${streak}</p>
+        <p class="streak-label">${homeIcon("flame")}day${streak === 1 ? "" : "s"} in a row</p>
       </div>
       <div class="streak-today">
         <p class="streak-label">Today</p>
-        <p class="streak-minutes"><b>${Math.min(minutesToday, STREAK_MINUTES)}</b> / ${STREAK_MINUTES} min</p>
+        <p class="streak-minutes"><b>${Math.min(minutesToday, STREAK_MINUTES)}</b> of ${STREAK_MINUTES} min</p>
         <div class="streak-bar"><span style="width: ${Math.min(100, minutesToday / STREAK_MINUTES * 100)}%"></span></div>
       </div>
     </div>
-    ${askGoal ? goalPicker() : `<p class="goal-line">🎯 Daily goal: <b>${goalText(STREAK_MINUTES)}</b> <button type="button" class="goal-change">Change</button></p>`}
     <ol class="week">${days}</ol>
-    <p class="streak-note">⭐ ${allFiveDays} day${allFiveDays === 1 ? "" : "s"} with all 5 basic asanas this week</p>
+    <p class="streak-note">${homeIcon("star")}${allFiveDays} day${allFiveDays === 1 ? "" : "s"} with all five basics this week</p>
+    ${askGoal ? goalPicker() : `<p class="goal-line">Daily goal <b>${goalText(STREAK_MINUTES)}</b> <button type="button" class="goal-change">Change</button></p>`}
   `;
 }
 
@@ -111,12 +131,13 @@ showStreak();
 // Coming back to this page (e.g. with the Back button) shows the newest numbers
 window.addEventListener("pageshow", showStreak);
 
-// The little labels on a card, e.g. "Easy · Balance · Front view"
-function chipsFor(pose) {
-  const chips = [pose.level, pose.focus, pose.view === "side" ? "Side view" : "Front view"];
-  return chips.filter(Boolean).map(function (chip) {
-    return `<span class="chip">${chip}</span>`;
-  }).join("");
+// The little labels on a card as one quiet line: "Easy · Balance · Front view"
+function metaFor(pose, extra) {
+  const words = [pose.level, pose.focus, pose.view === "side" ? "Side view" : "Front view"];
+  if (extra) {
+    words.push(extra);
+  }
+  return words.filter(Boolean).join(" \u00B7 ");
 }
 
 // ----- Which tab a pose is on -----
@@ -127,6 +148,11 @@ function chipsFor(pose) {
 // The 5 Basic Asanas (basic: true) are on the "basic" tab too, and every
 // flow (Surya Namaskar and the flows in flows.js) is on "flows".
 function isOnTab(pose, name) {
+  // The 7-day starter days and Today's Flow are started from the top of
+  // the home page (today.js), not from a tab
+  if (pose.program || pose.hiddenFromList) {
+    return false;
+  }
   if (pose.positions) {
     return name === "flows";
   }
@@ -142,21 +168,20 @@ const singlePoses = POSES.filter(function (pose) { return isOnTab(pose, "basic")
 const today = singlePoses[day % singlePoses.length];
 const hero = document.getElementById("hero");
 hero.href = "guide.html?pose=" + today.id;
-hero.style.setProperty("--tint", today.tint || "var(--primary-soft)");
 hero.innerHTML = `
   <div class="hero-text">
     <span id="hero-kicker" class="hero-kicker"></span>
     <h3>${today.sanskrit}</h3>
     <p>${today.english} pose</p>
-    <div class="chips">${chipsFor(today)}</div>
-    <span class="button hero-button">Start ▸</span>
+    <p class="pose-meta">${metaFor(today)}</p>
+    <span class="hero-button">See how ${homeIcon("arrow")}</span>
   </div>
   <img class="hero-photo" src="${today.image}" alt="${today.sanskrit} pose" onerror="this.remove()">
 `;
 
 // Today's hold time depends on the age, so it changes after the questions
 function showTodayHold() {
-  document.getElementById("hero-kicker").textContent = "Today · " + holdFor(today.id) + " second hold";
+  document.getElementById("hero-kicker").textContent = "Hold for " + holdFor(today.id) + " seconds";
 }
 showTodayHold();
 window.addEventListener("pageshow", showTodayHold);   // it may have changed on the guide
@@ -168,7 +193,6 @@ function makePoseCard(pose) {
   const card = document.createElement("a");
   card.className = "pose-card";
   card.href = "guide.html?pose=" + pose.id;
-  card.style.setProperty("--tint", pose.tint || "var(--primary-soft)");
 
   // What goes inside the card: picture, Sanskrit name, English name and labels.
   // If the picture is missing, the image removes itself and
@@ -181,16 +205,64 @@ function makePoseCard(pose) {
     <div class="pose-card-text">
       <h3>${pose.sanskrit}</h3>
       <p>${pose.english}</p>
-      <div class="chips">${chipsFor(pose)}</div>
+      <p class="pose-meta">${metaFor(pose, pose.positions ? pose.positions.length + " poses" : "")}</p>
+      <div class="chips"></div>
     </div>
   `;
-
-  // A flow gets a small label: how many poses it has
-  if (pose.positions) {
-    card.querySelector(".chips").innerHTML += `<span class="chip">${pose.icon || "☀️"} ${pose.positions.length} poses</span>`;
-  }
+  card.dataset.poseId = pose.id;
+  addCardTags(card, pose);
   return card;
 }
+
+// Two small tags on a card: a care note for your body (safety.js, from
+// the "Look after my body" setting) and your best score (progress.js).
+// Both are left out if those files are missing.
+function addCardTags(card, pose) {
+  for (const old of card.querySelectorAll(".card-tag")) {
+    old.remove();
+  }
+  const chips = card.querySelector(".chips");
+  let caution = null;
+  try {
+    caution = typeof poseCaution === "function" ? poseCaution(pose) : null;
+  } catch (error) {
+    caution = null;
+  }
+  if (caution) {
+    const tag = document.createElement("span");
+    tag.className = "chip card-tag caution-tag " + caution.level;
+    tag.textContent = caution.level === "avoid" ? "Better to skip" : "Go gently";
+    tag.title = caution.text;
+    chips.prepend(tag);
+  }
+  let stats = null;
+  try {
+    stats = typeof poseStats === "function" ? poseStats(pose.id) : null;
+  } catch (error) {
+    stats = null;
+  }
+  if (stats && typeof stats.bestScore === "number") {
+    const tag = document.createElement("span");
+    tag.className = "chip card-tag best-tag";
+    tag.textContent = "Best " + stats.bestScore;
+    chips.appendChild(tag);
+  }
+}
+
+// Coming back from Settings or a pose: the tags may have changed
+function refreshCardTags() {
+  for (const card of document.querySelectorAll(".pose-card[data-pose-id]")) {
+    const pose = POSES.find(function (p) { return p.id === card.dataset.poseId; });
+    if (pose) {
+      addCardTags(card, pose);
+    }
+  }
+}
+window.addEventListener("pageshow", function (event) {
+  if (event.persisted) {
+    refreshCardTags();
+  }
+});
 
 const TABS = ["basic", "standing", "sitting", "kneeling", "supine", "prone", "armsupport", "flows"];
 
@@ -337,6 +409,95 @@ window.addEventListener("hashchange", function () {
   showTab(tabFromAddress(), false);
 });
 showTab(tabFromAddress(), false);
+
+
+// ----- The bottom tab bar: Today | Poses | Progress | Settings -----
+// On Home, Today, Poses and Progress scroll to their part of this page
+// (smoothly, unless the phone asks for less motion), and the tab for the
+// part you are looking at is lit. Other pages link here with ?go=poses
+// or ?go=progress. (Not a #hash: the hash already keeps the chosen kind
+// of pose, see the tabs above.)
+const GO_TARGETS = { today: "top", poses: "poses", progress: "progress" };
+const goLinks = Array.prototype.slice.call(document.querySelectorAll(".tab-bar [data-go]"));
+const lessMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+function markGo(name) {
+  for (const link of goLinks) {
+    if (link.dataset.go === name) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
+
+function goTo(name) {
+  const target = document.getElementById(GO_TARGETS[name]);
+  if (!target) {
+    return;
+  }
+  const smooth = !(lessMotion && lessMotion.matches);
+  if (name === "today") {
+    window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+  } else {
+    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }
+  markGo(name);
+}
+
+for (const link of goLinks) {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    goTo(link.dataset.go);
+  });
+}
+
+// Light up the tab for the part of the page in view
+function goFromScroll() {
+  const line = window.innerHeight * 0.4;
+  let current = "today";
+  for (const name of ["poses", "progress"]) {
+    const target = document.getElementById(GO_TARGETS[name]);
+    if (target && target.getBoundingClientRect().top < line) {
+      current = name;
+    }
+  }
+  // At the very bottom of the page, the last part counts
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    current = "progress";
+  }
+  markGo(current);
+}
+let goTicking = false;
+window.addEventListener("scroll", function () {
+  if (!goTicking) {
+    goTicking = true;
+    requestAnimationFrame(function () {
+      goTicking = false;
+      goFromScroll();
+    });
+  }
+}, { passive: true });
+
+// Came here from another page with ?go=poses or ?go=progress
+(function () {
+  let go = "";
+  try {
+    go = new URLSearchParams(location.search).get("go") || "";
+  } catch (error) {
+    go = "";
+  }
+  if (GO_TARGETS[go] && go !== "today") {
+    // After today.js has filled in the cards above, so the place is right
+    setTimeout(function () {
+      const target = document.getElementById(GO_TARGETS[go]);
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+      }
+      markGo(go);
+    }, 60);
+  }
+})();
 
 
 // ----- The opening animation -----

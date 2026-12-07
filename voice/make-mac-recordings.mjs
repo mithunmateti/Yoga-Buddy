@@ -8,7 +8,7 @@
 //
 // Run it from the Yoga Buddy folder (needs a Mac with Node.js):
 //     node voice/make-mac-recordings.mjs
-// It is free and has no daily limit. It skips sentences that already
+// It is free and has no daily limit. It reads every pose and flow file. It skips sentences that already
 // have a file. If you change a sentence in phrases.js or poses.js, run
 // it again: it records only the new ones.
 //
@@ -33,7 +33,12 @@ const LIST_FILE = path.join(FOLDER, "recorded.json");
 
 const box = {};
 vm.createContext(box);
-vm.runInContext(fs.readFileSync(path.join(APP, "poses.js"), "utf8") + "\nthis.POSES = POSES;", box);
+// every file that adds poses or flows, in the order the app loads them
+const POSE_FILES = ["settings.js", "poses.js", "poses-standing.js", "poses-sitting.js", "poses-kneeling.js",
+                    "poses-supine.js", "poses-prone.js", "poses-arm-support.js", "flows.js"];
+box.localStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
+box.window = box;
+vm.runInContext(POSE_FILES.map(f => fs.readFileSync(path.join(APP, f), "utf8")).join("\n;\n") + "\nthis.POSES = POSES;", box);
 const coachCode = fs.readFileSync(path.join(APP, "coach.js"), "utf8");
 const HOLD_SECONDS = Number((coachCode.match(/HOLD_SECONDS = (\d+)/) || [])[1] || 30);
 const READY_SECONDS = Number((coachCode.match(/GET_READY_SECONDS = (\d+)/) || [])[1] || 5);
