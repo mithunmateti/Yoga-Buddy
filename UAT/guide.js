@@ -78,7 +78,7 @@ if (!pose) {
   // Where the pose is in the book the tabs follow (Yoga Anatomy, Kaminoff)
   if (pose.bookPage) {
     document.getElementById("pose-chips").innerHTML +=
-      '<span class="chip" title="Yoga Anatomy by Leslie Kaminoff and Amy Matthews">📖 Yoga Anatomy, p. ' + pose.bookPage + "</span>";
+      '<span class="chip" title="Yoga Anatomy by Leslie Kaminoff and Amy Matthews">Yoga Anatomy, p. ' + pose.bookPage + "</span>";
   }
   // Where to put the camera (a pose can have its own advice in poses.js)
   viewText.textContent += " " + (pose.camera || "Place it about 2 metres away so your whole body fits on screen.");
@@ -147,12 +147,12 @@ function showRoundsChoice(pose) {
       "You will do " + rounds + (rounds === 1 ? " round" : " rounds") + " of the " + count + " positions " +
       "(about " + Math.max(1, Math.round(rounds * perRound / 60)) + " minutes). " +
       (turns ? "Round 1 steps back with your right leg, round 2 with your left, and so on. " : "") +
-      "Yoga Buddy's voice will guide you. 🔊";
+      "Yoga Buddy's voice will guide you.";
     document.getElementById("start-button").href = "practice.html?pose=" + pose.id + "&rounds=" + rounds;
 
     const isRecommended = rounds === recommended;
     recommendedButton.classList.toggle("chosen", isRecommended);
-    recommendedButton.textContent = (isRecommended ? "✓ Recommended: " : "⭐ Use recommended: ") +
+    recommendedButton.textContent = (isRecommended ? "Recommended: " : "Use recommended: ") +
       recommended + (recommended === 1 ? " round" : " rounds") + (turns && recommended === 2 ? " (each leg once)" : "");
   }
 
@@ -190,13 +190,13 @@ function showHoldChoice(pose) {
     range.style.setProperty("--fill", (seconds - HOLD_MIN) / (HOLD_MAX - HOLD_MIN) * 100 + "%");
     document.getElementById("hold-seconds").textContent = seconds;
     document.getElementById("hold-note").textContent =
-      "Then hold the pose for " + seconds + " seconds. Yoga Buddy's voice will guide you. 🔊";
+      "Then hold the pose for " + seconds + " seconds. Yoga Buddy's voice will guide you.";
     document.getElementById("start-button").href = "practice.html?pose=" + pose.id + "&hold=" + seconds;
 
     const isRecommended = seconds === recommended;
     const forWhom = window.yogaProfile && window.yogaProfile.age ? " for age " + age : "";
     recommendedButton.classList.toggle("chosen", isRecommended);
-    recommendedButton.textContent = (isRecommended ? "✓ Recommended" : "⭐ Use recommended") +
+    recommendedButton.textContent = (isRecommended ? "Recommended" : "Use recommended") +
       forWhom + ": " + recommended + " s";
     // Children and older people get a gentle note above the recommended time
     caution.hidden = !(seconds > recommended && (age < 18 || age >= 60));
@@ -230,10 +230,10 @@ function showPositions(pose, list) {
   document.getElementById("hold-note").textContent = pose.roundNote;   // (the rounds choice replaces this)
 
   const BREATH = {
-    in: "🌬️ Breathe in",
-    out: "🌬️ Breathe out",
-    hold: "🌬️ Hold your breath out",
-    normal: "🌬️ Breathe normally"
+    in: "Breathe in",
+    out: "Breathe out",
+    hold: "Hold your breath out",
+    normal: "Breathe normally"
   };
 
   for (const position of pose.positions) {
@@ -252,7 +252,7 @@ function showPositions(pose, list) {
             <li><b>From above:</b> ${v.top}</li>
           </ul>
         </details>` : "";
-    const hold = position.hold ? " · ⏱️ Stay " + position.hold + " s" : "";
+    const hold = position.hold ? " · Stay " + position.hold + " s" : "";
     item.innerHTML = `
       <div class="position-figure">${figureSVG(position.figure)}</div>
       <div class="position-text">

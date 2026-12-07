@@ -42,6 +42,15 @@ POSES.push({
   roundsRecommended: 2,
   roundNote: "One round is the 14 positions, one after another. Round 1 steps back with your right leg, round 2 with your left, and so on. Move slowly and calmly. Yoga Buddy's voice will guide you. 🔊",
   camera: "Leave room in front of you and behind you, stand about 2.5 metres from the camera, and put the camera low (about waist height) so it can see your hands and feet in every position.",
+  // Care notes for the "Look after my body" setting (safety.js reads these)
+  cautions: [
+    { limit: "wrist", level: "care", text: "Go to your knees or skip Downward Dog if your wrists hurt." },
+    { limit: "back", level: "care", text: "Keep the crescent moon back bend small." },
+    { limit: "bloodpressure", level: "avoid", text: "Skip this flow. Your head goes below your heart." },
+    { limit: "pregnancy", level: "avoid", text: "Skip this flow. Ask your doctor for gentle poses." },
+    { limit: "knee", level: "care", text: "Put a soft towel under your back knee." },
+    { limit: "shoulder", level: "care", text: "Keep your arms low if your shoulders hurt." }
+  ],
   safety: "Move slowly and rest whenever you need to. Put a soft mat or towel under your back knee in the crescent lunge. Skip Cobra and Downward Dog, and keep the back bend small, if your wrists, back, knees or shoulders hurt, or if you are pregnant or have high blood pressure. If you are not sure, ask a doctor first.",
   positions: [
     {
@@ -517,6 +526,15 @@ POSES.push(
     roundsRecommended: 1,
     roundNote: "A gentle wake-up for the start of your day. One round is 10 standing positions and takes about 5 minutes. You stay in each one for a few slow breaths. Yoga Buddy's voice will guide you. 🔊",
     camera: "Face the camera and stand about 2.5 metres away, with room to step your feet wide. Put the camera about waist height so it can see you from your hands above your head down to your feet.",
+    // Care notes for the "Look after my body" setting (safety.js reads these)
+    cautions: [
+      { limit: "balance", level: "care", text: "Stand next to a wall for Tree pose." },
+      { limit: "bloodpressure", level: "care", text: "Keep your head up in the forward fold." },
+      { limit: "knee", level: "care", text: "Bend your knees only a little in Warrior and Chair." },
+      { limit: "back", level: "care", text: "Bend your knees in the forward fold." },
+      { limit: "shoulder", level: "care", text: "Keep your arms low if your shoulders hurt." },
+      { limit: "pregnancy", level: "care", text: "Skip the forward fold. Ask your doctor first." }
+    ],
     safety: "Move slowly and only stretch as far as feels good. Stand near a wall or chair in Tree pose if your balance is wobbly. Bend your knees in the forward fold if your back or legs feel tight, and keep your head up if you feel dizzy or have high blood pressure. If you are pregnant or not sure, ask a doctor first.",
     positions: [
       {
@@ -857,6 +875,14 @@ POSES.push(
     restSay: "Rest here and breathe normally for a moment.",   // it ends lying down, so not "stand still"
     roundNote: "A calm wind-down before you sleep. One round is 9 slow positions, sitting and lying on the floor, and takes about 6 or 7 minutes. Breathe slowly and let your body relax. Yoga Buddy's voice will guide you. 🔊",
     camera: "Put a mat on the floor sideways to the camera. Place the camera low, near the floor, about 2.5 metres away, so it can see your whole body when you lie down.",
+    // Care notes for the "Look after my body" setting (safety.js reads these)
+    cautions: [
+      { limit: "knee", level: "care", text: "Sit on a cushion. Skip Child's pose if your knees hurt." },
+      { limit: "back", level: "care", text: "Fold only a little and go gently in the twist." },
+      { limit: "pregnancy", level: "care", text: "Skip the lying twist and rest on your side." },
+      { limit: "bloodpressure", level: "care", text: "Come up slowly from Child's pose." },
+      { limit: "neck", level: "care", text: "Rest your head on a cushion when you lie down." }
+    ],
     safety: "Everything here should feel gentle: never force a stretch. Sit on a folded blanket if your hips or back feel tight, and keep your knees soft in the forward bend. Go gently in the twists if you have back, hip or knee problems. If your knees hurt in Child's pose, put a cushion between your hips and heels, or skip it. If you are pregnant, keep your knees wide in Child's pose and lie on your side for the relaxation. Also skip the lying twist and ask a doctor first.",
     positions: [
       // Sitting cross-legged: the body upright, the knees very bent and the
@@ -1139,3 +1165,361 @@ POSES.push(
     ]
   }
 );
+
+
+// =============================================================
+// SHORT FLOWS FOR BUSY DAYS, AND THE 7-DAY STARTER
+//
+//   just2:          "Just 2 minutes": a stretch and two side bends.
+//   deskreset:      "Desk reset": 3 positions on a chair, about 2 minutes.
+//   starterday1–7:  the 7-day starter. Day 1 is the easiest, and each day
+//                   adds a little. Day 7 is the whole Morning Flow.
+//
+// They copy positions (words, stick figures and checks) from the Morning
+// Flow above, so they are measured the same way. Many sentences are the
+// same as before on purpose: the ready-made voice recordings are kept
+// sentence by sentence, so the same sentence uses the same recording.
+// The home page (home.js, today.js) starts these. The starter days have
+// program: "starter7", so they are not shown on the Flows tab; the home
+// page shows them as "Day 3 of 7".
+// =============================================================
+
+// A copy of one position of a flow above, with some things changed
+// (for example a shorter hold, or different words to start it)
+function flowPosition(flowId, index, changes) {
+  const flow = POSES.find(function (p) { return p.id === flowId; });
+  const original = flow && flow.positions ? flow.positions[index] : null;
+  return Object.assign({}, original || {}, changes || {});
+}
+
+// The Morning Flow positions, by name (numbers are their place in it)
+const MORNING = {
+  stretch: 0, bendRight: 1, bendLeft: 2, fold: 3, warriorRight: 4,
+  warriorLeft: 5, chair: 6, treeLeft: 7, treeRight: 8, prayer: 9
+};
+function morning(name, hold, say) {
+  const changes = { hold: hold };
+  if (say) {
+    changes.say = say;
+  }
+  return flowPosition("morningflow", MORNING[name], changes);
+}
+
+// Words that start a position after a different one than in the Morning Flow
+const SAY_PRAYER_AFTER_BEND = "Come back to the middle. Bring your palms together at your chest. Smile and breathe.";
+const SAY_PRAYER_AFTER_CHAIR = "Stand up tall. Bring your palms together at your chest. Smile and breathe.";
+const SAY_WARRIOR_AFTER_STRETCH = "Step your feet wide apart. Turn your right foot out. Bend your right knee over your ankle. Stretch your arms out wide.";
+const SAY_WARRIOR_AFTER_BEND = "Come back to the middle. Step your feet wide apart. Turn your right foot out. Bend your right knee over your ankle. Stretch your arms out wide.";
+const SAY_TREE_AFTER_WARRIOR = "Step your feet together. Stand up tall. Stand on your left leg. Rest your right foot on your inner leg, never the knee. Join your palms above your head.";
+
+const MORNING_CAMERA = "Face the camera and stand about 2.5 metres away, with room to step your feet wide. Put the camera about waist height so it can see you from your hands above your head down to your feet.";
+
+// A chair, seen from the side (figure.js): sitting tall, the thighs level
+const CHAIR_TALL = {
+  head: [50, 13], shoulder: [50, 20], elbow: [55, 29], wrist: [61, 36], hip: [49, 38],
+  knee: [64, 38], ankle: [64, 57], toe: [69, 60]
+};
+
+POSES.push(
+  // ----- JUST 2 MINUTES -----
+  // For a day with no time or no energy. Standing, facing the camera.
+  {
+    id: "just2",
+    sanskrit: "Just 2 Minutes",
+    english: "Quick stretch",
+    level: "Easy",
+    focus: "Quick stretch",
+    quick: true,
+    tint: "#FDEFD3",
+    image: "images/morningflow.webp",
+    view: "front",
+    rounds: 1,
+    roundsRecommended: 1,
+    roundNote: "A tiny stretch for a busy day: 3 positions, about 2 minutes. Every minute adds to today. Yoga Buddy's voice will guide you.",
+    camera: MORNING_CAMERA,
+    cautions: [
+      { limit: "balance", level: "care", text: "Stand next to a wall." },
+      { limit: "shoulder", level: "care", text: "Keep your arms low if your shoulders hurt." },
+      { limit: "back", level: "care", text: "Lean only a little in the side bends." }
+    ],
+    safety: "Move slowly and only stretch as far as feels good. Stop if anything hurts.",
+    positions: [
+      morning("stretch", 30),
+      morning("bendRight", 25),
+      morning("bendLeft", 25)
+    ]
+  },
+
+  // ----- DESK RESET -----
+  // For people who sit at a desk all day: 3 positions on a chair, about
+  // 2 minutes. The checks are the same as the chair poses in poses-sitting.js.
+  {
+    id: "deskreset",
+    sanskrit: "Desk Reset",
+    english: "Chair stretch",
+    level: "Easy",
+    focus: "Desk reset",
+    desk: true,
+    quick: true,
+    tint: "#E0EEF0",
+    image: "images/chairraisedarms.webp",
+    view: "side",
+    rounds: 1,
+    roundsRecommended: 1,
+    roundNote: "A short break from your desk: 3 positions on a chair, about 2 minutes. Yoga Buddy's voice will guide you.",
+    camera: "Use a steady chair without wheels. Put your phone low, at about the height of your chest when you sit, 2 metres away, and sit sideways to it. Leaning it on a few books on the floor works well.",
+    cautions: [
+      { limit: "shoulder", level: "care", text: "Raise your arms only as high as is easy." },
+      { limit: "back", level: "care", text: "Lean forward only a little." },
+      { limit: "bloodpressure", level: "care", text: "Come up slowly from the forward bend." },
+      { limit: "pregnancy", level: "care", text: "Open your knees to give your tummy room." }
+    ],
+    safety: "Use a steady chair without wheels. Raise your arms only as high as is comfortable, and come up slowly from the forward bend.",
+    positions: [
+      {
+        sanskrit: "Urdhva Hastasana (chair)",
+        english: "Chair raised arms",
+        breath: "in",
+        hold: 30,
+        say: "Sit tall on a chair, sideways to the camera. Breathe in and raise your arms up.",
+        figure: {
+          head: [50, 13], shoulder: [50, 20], elbow: [51, 11], wrist: [52, 3], hip: [49, 38],
+          knee: [64, 38], ankle: [64, 57], toe: [69, 60]
+        },
+        checks: [
+          { name: "Arms", joint: "shoulder", side: "camera", target: 170, tolerance: 20, weight: 3,
+            tipLow: "Reach your arms up higher",
+            tipHigh: "" },
+          { name: "Back", joint: "body", side: "camera", target: 82, tolerance: 15,
+            tipLow: "Sit up tall",
+            tipHigh: "" },
+          { name: "On the chair", joint: "legs", side: "both", target: 45, tolerance: 12,
+            tipLow: "Bring your feet under your knees",
+            tipHigh: "Sit down on the chair" }
+        ]
+      },
+      {
+        sanskrit: "Uttanasana (chair)",
+        english: "Chair forward bend",
+        breath: "out",
+        hold: 25,
+        say: "Breathe out and fold forward over your thighs. Let your hands hang toward the floor.",
+        figure: {
+          head: [68, 38], shoulder: [62, 33], elbow: [63, 43], wrist: [62, 53], hip: [49, 38],
+          knee: [64, 38], ankle: [64, 57], toe: [69, 60]
+        },
+        checks: [
+          { name: "Fold", joint: "hip", side: "camera", target: 40, tolerance: 25, weight: 3,
+            tipLow: "Lift your chest a little",
+            tipHigh: "Fold forward over your thighs" },
+          { name: "On the chair", joint: "legs", side: "both", target: 45, tolerance: 12,
+            tipLow: "Bring your feet under your knees",
+            tipHigh: "Sit down on the chair" }
+        ]
+      },
+      {
+        sanskrit: "Sukhasana (chair)",
+        english: "Sit tall and breathe",
+        breath: "normal",
+        hold: 30,
+        say: "Breathe slowly, then come up slowly. Sit up tall and rest your hands on your knees. Relax your shoulders and breathe slowly.",
+        figure: CHAIR_TALL,
+        checks: [
+          { name: "Back", joint: "body", side: "camera", target: 82, tolerance: 15, weight: 3,
+            tipLow: "Sit up tall",
+            tipHigh: "" },
+          { name: "On the chair", joint: "legs", side: "both", target: 45, tolerance: 12,
+            tipLow: "Bring your feet under your knees",
+            tipHigh: "Sit down on the chair" }
+        ]
+      }
+    ]
+  }
+);
+
+// ----- THE 7-DAY STARTER -----
+// Seven short standing flows, facing the camera. Day 1 is about 1½
+// minutes; day 7 is the whole Morning Flow (about 5 minutes).
+// The home page remembers the days you finished (localStorage
+// "yogaBuddyProgram").
+const STARTER_DAYS = [
+  { english: "First steps", positions: [
+    morning("stretch", 20), morning("bendRight", 15), morning("bendLeft", 15),
+    morning("prayer", 20, SAY_PRAYER_AFTER_BEND)
+  ] },
+  { english: "Add Chair pose", positions: [
+    morning("stretch", 20), morning("bendRight", 20), morning("bendLeft", 20),
+    morning("chair", 15), morning("prayer", 20, SAY_PRAYER_AFTER_CHAIR)
+  ] },
+  { english: "Meet Warrior II", positions: [
+    morning("stretch", 25), morning("warriorRight", 20, SAY_WARRIOR_AFTER_STRETCH), morning("warriorLeft", 20),
+    morning("chair", 15), morning("prayer", 20, SAY_PRAYER_AFTER_CHAIR)
+  ] },
+  { english: "Put it together", positions: [
+    morning("stretch", 25), morning("bendRight", 20), morning("bendLeft", 20),
+    morning("warriorRight", 25, SAY_WARRIOR_AFTER_BEND), morning("warriorLeft", 25),
+    morning("chair", 20), morning("prayer", 20, SAY_PRAYER_AFTER_CHAIR)
+  ] },
+  { english: "Find your balance", positions: [
+    morning("stretch", 25), morning("chair", 20), morning("treeLeft", 20), morning("treeRight", 20),
+    morning("prayer", 20)
+  ] },
+  { english: "Almost there", positions: [
+    morning("stretch", 25), morning("bendRight", 20), morning("bendLeft", 20), morning("fold", 20),
+    morning("warriorRight", 25), morning("warriorLeft", 25),
+    morning("treeLeft", 20, SAY_TREE_AFTER_WARRIOR), morning("treeRight", 20), morning("prayer", 20)
+  ] },
+  { english: "The whole Morning Flow", positions: [
+    morning("stretch", 25), morning("bendRight", 20), morning("bendLeft", 20), morning("fold", 25),
+    morning("warriorRight", 25), morning("warriorLeft", 25), morning("chair", 20),
+    morning("treeLeft", 25), morning("treeRight", 25), morning("prayer", 20)
+  ] }
+];
+
+STARTER_DAYS.forEach(function (day, i) {
+  const number = i + 1;
+  const hasTree = day.positions.some(function (p) { return p.sanskrit === "Vrikshasana"; });
+  const hasFold = day.positions.some(function (p) { return p.sanskrit === "Uttanasana"; });
+  const cautions = [
+    { limit: "knee", level: "care", text: "Bend your knees only a little." },
+    { limit: "shoulder", level: "care", text: "Keep your arms low if your shoulders hurt." }
+  ];
+  if (hasTree) {
+    cautions.push({ limit: "balance", level: "care", text: "Stand next to a wall for Tree pose." });
+  }
+  if (hasFold) {
+    cautions.push({ limit: "bloodpressure", level: "care", text: "Keep your head up in the forward fold." });
+    cautions.push({ limit: "back", level: "care", text: "Bend your knees in the forward fold." });
+  }
+  if (hasFold || hasTree) {
+    cautions.push({ limit: "pregnancy", level: "care", text: hasFold
+      ? "Skip the forward fold and use a wall for Tree. Ask your doctor first."
+      : "Use a wall for Tree pose. Ask your doctor first." });
+  }
+  POSES.push({
+    id: "starterday" + number,
+    sanskrit: "Starter Day " + number,
+    english: day.english,
+    level: "Easy",
+    focus: "7-day starter",
+    program: "starter7",
+    programDay: number,
+    tint: "#FDEFD3",
+    image: "images/morningflow.webp",
+    view: "front",
+    rounds: 1,
+    roundsRecommended: 1,
+    roundNote: "Day " + number + " of the 7-day starter: " + day.positions.length + " standing positions. Each day adds a little. Yoga Buddy's voice will guide you.",
+    camera: MORNING_CAMERA,
+    cautions: cautions,
+    safety: "Move slowly and only stretch as far as feels good. Stand near a wall or chair in Tree pose if your balance is wobbly. Stop if anything hurts.",
+    positions: day.positions
+  });
+});
+
+
+// =============================================================
+// TODAY'S FLOW: a mix of single poses picked by the home page (today.js)
+// for you, today. The home page saves the mix in localStorage
+// ("yogaBuddyTodayFlow") and puts it in the web address too:
+//   practice.html?pose=todayflow&mix=tadasana,utkatasana&secs=40&rounds=1
+// Here, on the guide and practice pages, it becomes a flow like the ones
+// above: each pose is one position, said with the pose's own steps
+// (sentences that already have voice recordings), checked with its own
+// checks, and held for "secs" seconds.
+// =============================================================
+const TODAY_FLOW_NAME = "yogaBuddyTodayFlow";
+
+function buildMixFlow(ids, holdSeconds, label) {
+  const poses = (ids || []).map(function (id) {
+    return POSES.find(function (p) { return p.id === id && !p.positions && Array.isArray(p.steps) && Array.isArray(p.checks); });
+  }).filter(Boolean);
+  if (!poses.length) {
+    return null;
+  }
+  const hold = Math.max(10, Math.min(120, Math.round(Number(holdSeconds) || 30)));
+  // The way most of the poses face the camera is the way the flow starts
+  const sideCount = poses.filter(function (p) { return p.view === "side"; }).length;
+  const view = sideCount * 2 > poses.length ? "side" : "front";
+  // Care notes: every note of every pose in the mix ("avoid" ones too, so
+  // the practice page still warns if your limits changed since)
+  const cautions = [];
+  for (const p of poses) {
+    for (const c of p.cautions || []) {
+      if (!cautions.some(function (have) { return have.limit === c.limit && have.level === c.level; })) {
+        cautions.push(c);
+      }
+    }
+  }
+  return {
+    id: "todayflow",
+    sanskrit: "Today's Flow",
+    english: label || "Picked for you",
+    level: "Easy",
+    focus: label || "Picked for you",
+    hiddenFromList: true,
+    tint: poses[0].tint || "#DCEFEC",
+    image: poses[0].image,
+    view: view,
+    rounds: 1,
+    roundsRecommended: 1,
+    roundNote: "Today's mix: " + poses.length + (poses.length === 1 ? " pose" : " poses") + ", " + hold +
+      " seconds each. Yoga Buddy's voice will tell you what to do next.",
+    camera: poses[0].camera || "Stand about 2.5 metres from the camera so it can see you from head to feet.",
+    cautions: cautions,
+    safety: poses.map(function (p) { return p.safety; }).filter(Boolean).join(" "),
+    mix: poses.map(function (p) { return p.id; }),
+    positions: poses.map(function (p) {
+      return {
+        sanskrit: p.sanskrit,
+        english: p.english,
+        breath: "normal",
+        hold: hold,
+        say: p.steps.map(function (s) { return s.text; }).join(" "),
+        figure: p.figure,
+        checks: p.checks,
+        view: p.view
+      };
+    })
+  };
+}
+
+// On the guide and practice pages: make Today's Flow if the address asks for it
+(function () {
+  let address;
+  try {
+    address = new URLSearchParams(location.search);
+  } catch (error) {
+    return;
+  }
+  if (address.get("pose") !== "todayflow") {
+    return;
+  }
+  let ids = (address.get("mix") || "").split(",").filter(Boolean);
+  let secs = Number(address.get("secs"));
+  let label = address.get("label") || "";
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(TODAY_FLOW_NAME)) || {};
+  } catch (error) {
+    saved = {};
+  }
+  if (!ids.length) {
+    // The address lost the mix (e.g. the guide's Start button): use the saved one
+    ids = Array.isArray(saved.ids) ? saved.ids : [];
+    secs = Number(saved.secs);
+    label = saved.label || "";
+  } else if (!Array.isArray(saved.ids) || saved.ids.join(",") !== ids.join(",") || Number(saved.secs) !== secs) {
+    // Remember this mix, so the guide's Start button (which only keeps
+    // ?pose=) and the practice page's Back button find the same one
+    try {
+      localStorage.setItem(TODAY_FLOW_NAME, JSON.stringify({ ids: ids, secs: secs, label: label }));
+    } catch (error) {
+      // storage blocked: only this page knows the mix
+    }
+  }
+  const flow = buildMixFlow(ids, secs, label);
+  if (flow) {
+    POSES.push(flow);
+  }
+})();

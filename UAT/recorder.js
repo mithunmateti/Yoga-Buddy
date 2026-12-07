@@ -225,6 +225,7 @@ function soundTrack() {
       const Context = window.AudioContext || window.webkitAudioContext;
       audioCtx = new Context();
       soundOut = audioCtx.createMediaStreamDestination();
+      keepSoundClockRunning();
     }
     if (audioCtx.state === "suspended") {
       audioCtx.resume();
@@ -232,6 +233,29 @@ function soundTrack() {
     return soundOut.stream.getAudioTracks()[0] || null;
   } catch (error) {
     return null;   // no Web Audio: videos without sound
+  }
+}
+
+// Keeps the video's sound track busy all the time with a tone far too
+// quiet to hear (about -80 dB, 30 Hz), sent only into the video, never to
+// the loudspeaker.
+// Why: without the microphone, the sound track only has sound while the
+// coach is talking. iPhones (and some Android phones) then join those
+// bits of voice together and skip the silent gaps, so in the saved video
+// the coach talks too early. The microphone hid this because it is never
+// silent. With this tone the sound track never stops, so the voice stays
+// at the right moment.
+function keepSoundClockRunning() {
+  try {
+    const tone = audioCtx.createOscillator();
+    const quiet = audioCtx.createGain();
+    tone.frequency.value = 30;
+    quiet.gain.value = 0.0001;
+    tone.connect(quiet);
+    quiet.connect(soundOut);
+    tone.start();
+  } catch (error) {
+    // no oscillator: the video still records, the voice may drift
   }
 }
 

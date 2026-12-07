@@ -5,8 +5,9 @@
 // shows the live score and a tip, and runs the voice coach.
 //
 // PRIVACY: MediaPipe runs inside the browser, on this device, and
-// nothing is saved. While you hold the pose, the AI buddy (buddy.js)
-// sends a small camera photo to Google Gemini every few seconds.
+// no video is saved unless you record. Only if you turn on the AI buddy in
+// Settings (it is off unless you choose it) does the buddy (buddy.js) send
+// a small camera photo to Google Gemini every few seconds while you hold.
 // =============================================================
 
 // Load MediaPipe's Pose Landmarker from the jsDelivr CDN
@@ -16,14 +17,14 @@ import { PoseLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@m
 import {
   measureJoints, calculateScore, canSee, outsidePicture, bodyLooksReal,
   smoothJoints, addHiddenJoints, startFresh, isWrong, jointToFix, tipFor, facing
-} from "./pose-check.js?v=20261123b";
+} from "./pose-check.js?v=20261207a";
 
 // The voice coach (coach.js), its voice (voice.js) and its sentences (phrases.js)
-import { startCoach, restartCoach, stopCoach, updateCoach, checksNow, handTarget, coachStage } from "./coach.js?v=20261123b";
-import { MIC_WISHES, useMicrophone, onRecordingChange, canRecord, whyNoRecording, isRecording, hasVideoComing, startRecording, stopRecording, whenFileReady, hasUnsavedClip, saveClip, savedWhere } from "./recorder.js?v=20261123b";
-import { unlockSound, chooseVoice, wakeVoice, soundForRecording, voiceToRecording } from "./voice.js?v=20261123b";
-import { SAY } from "./phrases.js?v=20261123b";
-import { canCastPage, startCasting, stopCasting, isCasting, onCastChange, sendToTv } from "./cast.js?v=20261123b";
+import { startCoach, restartCoach, stopCoach, updateCoach, checksNow, handTarget, coachStage, updateBestChip } from "./coach.js?v=20261207a";
+import { MIC_WISHES, useMicrophone, onRecordingChange, canRecord, whyNoRecording, isRecording, hasVideoComing, startRecording, stopRecording, whenFileReady, hasUnsavedClip, saveClip, savedWhere } from "./recorder.js?v=20261207a";
+import { unlockSound, chooseVoice, wakeVoice, soundForRecording, voiceToRecording } from "./voice.js?v=20261207a";
+import { SAY } from "./phrases.js?v=20261207a";
+import { canCastPage, startCasting, stopCasting, isCasting, onCastChange, sendToTv } from "./cast.js?v=20261207a";
 
 // Where MediaPipe's helper files and the trained pose models are.
 // "lite" is the fastest model: phones use it, so they don't get hot and
@@ -101,6 +102,66 @@ if (pose) {
 
 // Scoring and the voice coach work for every pose in poses.js
 const scoringOn = !!pose;
+
+
+// ----- 1b. Before Start: a safety note and your best score -----
+// If you chose limits in Settings (like "knee" or "pregnancy"), safety.js
+// says if this pose needs care, or is best avoided. We show it above Start.
+function showCaution() {
+  const box = document.getElementById("start-caution");
+  if (!box || !pose || typeof poseCaution !== "function") {
+    return;
+  }
+  let caution = null;
+  try {
+    caution = poseCaution(pose);
+  } catch (error) {
+    caution = null;
+  }
+  if (!caution || !caution.text) {
+    box.hidden = true;
+    return;
+  }
+  box.textContent = "";
+  box.className = "start-caution " + (caution.level === "avoid" ? "avoid" : "care");
+  const heading = document.createElement("b");
+  heading.textContent = caution.level === "avoid" ? "Better to skip this one" : "Go gently";
+  const words = document.createElement("span");
+  words.textContent = caution.text;
+  box.append(heading, words);
+  if (caution.level === "avoid") {
+    const gentler = gentlerPose();
+    if (gentler) {
+      const line = document.createElement("span");
+      line.textContent = " Try ";
+      const link = document.createElement("a");
+      link.href = "guide.html?pose=" + encodeURIComponent(gentler.id);
+      link.textContent = gentler.sanskrit;
+      line.append(link, document.createTextNode(" instead."));
+      box.append(line);
+    }
+  }
+  box.hidden = false;
+}
+
+// An easy pose (not a flow) with no warning for your limits. Same group
+// (standing, sitting…) first, if there is one.
+function gentlerPose() {
+  const safe = POSES.filter(function (p) {
+    if (p.id === pose.id || p.positions || p.level !== "Easy") {
+      return false;
+    }
+    try {
+      return !poseCaution(p);
+    } catch (error) {
+      return false;
+    }
+  });
+  return safe.find(function (p) { return p.group === pose.group; }) || safe[0] || null;
+}
+
+showCaution();
+updateBestChip(pose ? pose.id : null);   // "Best 84" next to the score (coach.js reads progress.js)
 
 
 // ----- 2. Turn on the camera -----
@@ -501,6 +562,7 @@ function lookAtPicture() {
 
     // Draw the skeleton, coloured green/red by the joint checks
     drawSkeleton(points, check.joints);
+    drawBodyGuide(check);
     drawAngleLabels(check.joints);
     drawHandTarget(handTarget());
     tellTheTv();
@@ -588,7 +650,7 @@ function recordThePractice() {
       recordingStarted = beginRecording();
       if (!recordingStarted) {
         recordingFailed = true;
-        showMessage("\ud83c\udfa5 Recording", "Sorry, this phone couldn't start the recording. The practice carries on without it.", "", "OK", false);
+        showMessage("Recording", "Sorry, this phone couldn't start the recording. The practice carries on without it.", "", "OK", false);
       }
     }
     return;
@@ -616,7 +678,7 @@ function showRecordButton() {
 // The ⏺ button in the top bar
 recordButton.addEventListener("click", function () {
   if (!canRecord()) {
-    showMessage("\ud83c\udfa5 Recording", whyNoRecording(), "", "OK", false);
+    showMessage("Recording", whyNoRecording(), "", "OK", false);
     return;
   }
   if (!document.body.classList.contains("live")) {
@@ -665,20 +727,20 @@ async function saveNow(thenGoHome) {
   const saveWord = onApple ? "Save to Photos" : "Save video";
   const home = thenGoHome ? "Go to home" : "OK";
   if (result === "saved") {
-    showMessage("\u2705 Saved", "The recording has been saved to your " + where + ".", "", home, thenGoHome);
+    showMessage("Saved", "The recording has been saved to your " + where + ".", "", home, thenGoHome);
     if (thenGoHome) {
       setTimeout(goHome, 3500);
     }
   } else if (result === "downloaded") {
-    showMessage("\u2705 Saved", "The recording has been saved to your Files app (Downloads). Open it there and tap Save Video to put it in Photos.", "", home, thenGoHome);
+    showMessage("Saved", "The recording has been saved to your Files app (Downloads). Open it there and tap Save Video to put it in Photos.", "", home, thenGoHome);
   } else if (result === "cancelled") {
-    showMessage("\ud83c\udfa5 Not saved yet", "The recording wasn't saved. Tap " + saveWord + " to save it.",
+    showMessage("Not saved yet", "The recording wasn't saved. Tap " + saveWord + " to save it.",
                 saveWord, thenGoHome ? "Don't save, go home" : "Close", thenGoHome);
   } else if (result === "needs-tap") {
-    showMessage("\ud83c\udfa5 Your recording is ready", "Tap " + saveWord + " to put it in your " + where + ".",
+    showMessage("Your recording is ready", "Tap " + saveWord + " to put it in your " + where + ".",
                 saveWord, thenGoHome ? "Don't save, go home" : "Close", thenGoHome);
   } else {
-    showMessage("\ud83c\udfa5 Recording", "Sorry, the recording couldn't be saved on this phone.", "", home, thenGoHome);
+    showMessage("Recording", "Sorry, the recording couldn't be saved on this phone.", "", home, thenGoHome);
   }
 }
 
@@ -711,7 +773,7 @@ document.getElementById("result-done").addEventListener("click", async function 
   // Done was tapped very quickly: finish the video first
   stopRecording();
   showRecordButton();
-  showMessage("\ud83c\udfa5 Saving your recording\u2026", "Just a moment.", "", "", true);
+  showMessage("Saving your recording\u2026", "Just a moment.", "", "", true);
   if (await whenFileReady()) {
     saveNow(true);
   } else {
@@ -835,6 +897,75 @@ function drawHandTarget(target) {
   pen.textBaseline = "middle";
   pen.fillStyle = "white";
   pen.fillText(target.done ? "✓" : "✋", x, y);
+  pen.restore();
+}
+
+
+// ----- The body outline while you get ready -----
+// During the countdown and while we look for you, a head-to-toe outline
+// shows where to stand. Its size comes from the camera maths above: we
+// want your whole body to fill the picture's height with about 20% room
+// (1.6 m tall + 20% = 1.9 m of picture). So the outline is the picture's
+// height ÷ 1.2. It turns green once all of you is in the picture.
+const ROOM = 1.2;
+function drawBodyGuide(check) {
+  const stage = coachStage();
+  if (!scoringOn || (stage !== "countdown" && stage !== "findBody")) {
+    return;
+  }
+  const ok = !!check.inView;
+  const h = canvas.height / ROOM;     // head to feet
+  const u = h / 8;                    // a body is about 8 heads tall
+  const cx = canvas.width / 2;
+  const top = (canvas.height - h) / 2;
+
+  pen.save();
+  pen.lineWidth = Math.max(4, u * 0.08);
+  pen.lineJoin = "round";
+  pen.lineCap = "round";
+  pen.strokeStyle = ok ? "rgba(95, 211, 148, 0.95)" : "rgba(255, 255, 255, 0.6)";
+  pen.fillStyle = ok ? "rgba(95, 211, 148, 0.12)" : "rgba(255, 255, 255, 0.05)";
+  if (!ok && pen.setLineDash) {
+    pen.setLineDash([u * 0.25, u * 0.18]);
+  }
+
+  // Head
+  pen.beginPath();
+  pen.ellipse(cx, top + u * 0.5, u * 0.38, u * 0.48, 0, 0, Math.PI * 2);
+  pen.fill();
+  pen.stroke();
+
+  // Body: one outline from the neck, round the arms and legs, and back
+  const neckY = top + u * 1.05;
+  const shoulderY = top + u * 1.4;
+  const hipY = top + u * 4.1;
+  const handY = top + u * 4.2;
+  const footY = top + h;
+  const sw = u * 0.95;               // half the shoulder width
+  pen.beginPath();
+  pen.moveTo(cx - u * 0.18, neckY);
+  pen.lineTo(cx - sw * 0.75, shoulderY - u * 0.1);
+  pen.quadraticCurveTo(cx - sw - u * 0.1, shoulderY, cx - sw - u * 0.05, shoulderY + u * 0.5);   // left shoulder
+  pen.lineTo(cx - sw - u * 0.25, handY);                         // outside of the left arm
+  pen.lineTo(cx - sw + u * 0.1, handY);                          // left hand
+  pen.lineTo(cx - sw + u * 0.25, shoulderY + u * 1.2);           // inside of the left arm
+  pen.lineTo(cx - u * 0.7, hipY);                                // left side of the body
+  pen.lineTo(cx - u * 0.55, footY - u * 0.1);                    // outside of the left leg
+  pen.lineTo(cx - u * 0.12, footY - u * 0.1);                    // left foot
+  pen.lineTo(cx - u * 0.06, hipY + u * 0.6);                     // inside of the left leg
+  pen.lineTo(cx + u * 0.06, hipY + u * 0.6);
+  pen.lineTo(cx + u * 0.12, footY - u * 0.1);                    // right foot
+  pen.lineTo(cx + u * 0.55, footY - u * 0.1);
+  pen.lineTo(cx + u * 0.7, hipY);
+  pen.lineTo(cx + sw - u * 0.25, shoulderY + u * 1.2);
+  pen.lineTo(cx + sw - u * 0.1, handY);
+  pen.lineTo(cx + sw + u * 0.25, handY);
+  pen.lineTo(cx + sw + u * 0.05, shoulderY + u * 0.5);
+  pen.quadraticCurveTo(cx + sw + u * 0.1, shoulderY, cx + sw * 0.75, shoulderY - u * 0.1);
+  pen.lineTo(cx + u * 0.18, neckY);
+  pen.closePath();
+  pen.fill();
+  pen.stroke();
   pen.restore();
 }
 
@@ -1305,7 +1436,7 @@ function startPractice(withRecording) {
       recordingWanted = true;
       recordingStarted = beginRecording();
     } else {
-      showMessage("\ud83c\udfa5 Recording", whyNoRecording(), "", "OK", false);
+      showMessage("Recording", whyNoRecording(), "", "OK", false);
     }
   }
   if (scoringOn) {
