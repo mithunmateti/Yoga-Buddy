@@ -24,23 +24,10 @@
 // The voice itself is in voice.js; the fixed sentences are in phrases.js.
 // =============================================================
 
-import { worstJoint, tipFor, isWrong, calculateScore } from "./pose-check.js?v=20261207a";
-import { buddyOn, askBuddy } from "./buddy.js?v=20261207a";
-import { say, sayFresh, isTalking, quietFor, stopTalking } from "./voice.js?v=20261207a";
-import { SAY, startIn, countFor, heldFor, roundStart, roundsDone, finishedFlow, stayFor, lastTimeText, badgeSay } from "./phrases.js?v=20261207a";
-
-// The AI buddy (Gemini photo coach) only runs when the person turned it
-// on in Settings (getSetting("aiBuddy"), settings.js). It is OFF unless
-// they chose it, so no photo ever leaves the phone without their say-so.
-function aiBuddyOn() {
-  let allowed = false;
-  try {
-    allowed = typeof getSetting === "function" && getSetting("aiBuddy") === true;
-  } catch (error) {
-    allowed = false;
-  }
-  return allowed && buddyOn();
-}
+import { worstJoint, tipFor, isWrong } from "./pose-check.js?v=20261123b";
+import { buddyOn, askBuddy } from "./buddy.js?v=20261123b";
+import { say, sayFresh, isTalking, quietFor, stopTalking } from "./voice.js?v=20261123b";
+import { SAY, startIn, countFor, heldFor, roundStart, roundsDone, finishedFlow, stayFor } from "./phrases.js?v=20261123b";
 
 // ----- Settings you can change -----
 const GET_READY_SECONDS = 5;  // after Start: time to step back before the steps begin
@@ -48,7 +35,6 @@ const STEP_GAP = 3.5;       // after the coach speaks, wait this long (quiet) be
 const STEP_OK_TIME = 0.5;   // a measured step must look right for this long to count as done
 let holdTime = holdForThisVisit();   // how long to hold the pose (chosen on the guide, hold-time.js)
 const GOOD_SCORE = 70;      // the hold timer only counts at this score or above
-const READY_EARLY = 1.5;    // whole body in view this long during the countdown → start early
 const PROBLEM_TIME = 1.5;   // only tell you to move once a problem has lasted this long
 const SAME_WORDS_GAP = 15;  // don't say the same "move" sentence again within 15 seconds
 const REMIND_AFTER = 2;     // during the hold: say a tip when something has been wrong this long…
@@ -152,13 +138,9 @@ export function stopCoach() {
   countdownText.textContent = "";
   stage = "off";
   stopTalking();
-  showStep("Voice coach", "Waiting for the camera…");
+  showStep("Voice coach 🔊", "Waiting for the camera…");
 }
 
-let startedAt = 0;    // when this try started (for the session log)
-let sideScores = { left: { total: 0, time: 0 }, right: { total: 0, time: 0 } };   // left and right side, while holding
-let bentFrames = { left: 0, right: 0 };   // one-legged poses: which leg was bent (counted per picture)
-let bestMoment = null;  // the best score seen while holding
 let scoreTotal = 0;   // the score x time added up while holding, for the average
 let scoreTime = 0;    // the time (seconds) the score was counted for
 
@@ -190,10 +172,6 @@ function reset() {
   aiAnswer = null;
   positionHeld = null;
   wrongFacingSince = null;
-  startedAt = now();
-  sideScores = { left: { total: 0, time: 0 }, right: { total: 0, time: 0 } };
-  bentFrames = { left: 0, right: 0 };
-  bestMoment = null;
   showTimer(false);
   showStep("Get ready", "Step back about 2 metres, so the camera can see you from head to feet.");
   countDown();
@@ -206,7 +184,6 @@ function countDown() {
   clearInterval(countdownClock);   // (Restart during a countdown: stop the old one)
   const startAt = now() + GET_READY_SECONDS;
   countdownText.textContent = GET_READY_SECONDS;
-  inViewSince = null;
   countdownClock = setInterval(function () {
     const left = Math.ceil(startAt - now());
     if (left > 0) {
@@ -217,24 +194,6 @@ function countDown() {
       stage = "findBody";
     }
   }, 200);
-}
-
-// The countdown may finish early once your whole body has been in the
-// picture for a moment (and the coach has finished talking)
-let inViewSince = null;
-function maybeEndCountdownEarly(t, check) {
-  if (!check.inView) {
-    inViewSince = null;
-    return;
-  }
-  if (inViewSince === null) {
-    inViewSince = t;
-  }
-  if (t - inViewSince >= READY_EARLY && !isTalking()) {
-    clearInterval(countdownClock);
-    countdownText.textContent = "";
-    stage = "findBody";
-  }
 }
 
 // Show a short message in the coach box, e.g. ("Step 2 of 4", "Interlock your fingers…"),
@@ -342,9 +301,7 @@ export function updateCoach(check) {
     scoreTime += passed;
   }
 
-  if (stage === "countdown") {
-    maybeEndCountdownEarly(t, check);
-  } else if (stage === "findBody") {
+  if (stage === "findBody") {
     findBody(t, check);
   } else if (stage === "handCheck") {
     doHandCheck(t, passed, check);
@@ -424,7 +381,7 @@ let aiHeardAt = -99;     // when the AI last gave us something to say
 let lastSaid = "";       // the last thing the coach said (so the AI doesn't repeat it)
 
 function askAI(t, question) {
-  if (!aiBuddyOn() || aiBusy || t - aiAskedAt < AI_GAP || !getPhoto) {
+  if (!buddyOn() || aiBusy || t - aiAskedAt < AI_GAP || !getPhoto) {
     return;
   }
   aiBusy = true;
@@ -493,7 +450,7 @@ function sayTip(t, words) {
 // can see more than the angles. If it has had nothing to say for a while
 // (or it isn't working), the angle tips take over.
 function aiIsHelping(t) {
-  return aiBuddyOn() && t - aiHeardAt < AI_QUIET_LIMIT;
+  return buddyOn() && t - aiHeardAt < AI_QUIET_LIMIT;
 }
 
 
@@ -528,7 +485,7 @@ function startHandCheck(t, check) {
   target = placeTarget(check);
   handInside = 0;
   handAskedAt = t;
-  showStep("Hand check", "Move your hand into the glowing circle and keep it there.");
+  showStep("Hand check ✋", "Move your hand into the glowing circle and keep it there.");
   speak(SAY.handCheck);
 }
 
@@ -768,9 +725,6 @@ function startHold(before) {
   held = 0;
   scoreTotal = 0;
   scoreTime = 0;
-  sideScores = { left: { total: 0, time: 0 }, right: { total: 0, time: 0 } };
-  bentFrames = { left: 0, right: 0 };
-  bestMoment = null;
   wrongSince = null;
   aiAnswer = null;
   showStep("Hold the pose", "Breathe slowly. The timer counts while your score is " + GOOD_SCORE + " or more.");
@@ -787,8 +741,6 @@ function doHold(t, passed, check) {
   if (check.inView && score !== null) {
     scoreTotal += score * passed;
     scoreTime += passed;
-    bestMoment = bestMoment === null ? score : Math.max(bestMoment, score);
-    countSides(check.joints, passed);
   }
 
   // 1. The timer only counts while we can see the body and the score is good
@@ -817,7 +769,7 @@ function doHold(t, passed, check) {
     return;
   }
 
-  if (aiBuddyOn()) {
+  if (buddyOn()) {
     // The AI looks every few seconds and decides: a correction, some
     // encouragement, or nothing
     askAI(t, "The person is holding the pose (" + Math.floor(held) + " of " + holdTime + " seconds, score " + score + "). " +
@@ -848,110 +800,6 @@ function doHold(t, passed, check) {
 }
 
 
-// ----- Left and right sides (for the balance tip on the result screen) -----
-// Two kinds of poses:
-//  • both sides at once (like Tadasana: both arms, both knees): we score
-//    the left joints and the right joints on their own while you hold.
-//  • one side at a time (like Tree: one leg bent): we notice which leg is
-//    bent, and compare with your last try on the other leg.
-function countSides(joints, passed) {
-  const left = [];
-  const right = [];
-  for (const joint of joints || []) {
-    if (joint.remembered) {
-      continue;   // hidden right now: not measured
-    }
-    if (joint.check.side === "bent" && (joint.side === "left" || joint.side === "right")) {
-      bentFrames[joint.side]++;
-    }
-    if (joint.check.side === "both") {
-      if (joint.side === "left") {
-        left.push(joint);
-      } else if (joint.side === "right") {
-        right.push(joint);
-      }
-    }
-  }
-  if (left.length && right.length) {
-    sideScores.left.total += calculateScore(left) * passed;
-    sideScores.left.time += passed;
-    sideScores.right.total += calculateScore(right) * passed;
-    sideScores.right.time += passed;
-  }
-}
-
-// Does this pose work one side at a time? ("bent" checks in poses.js)
-function oneSided(thePose) {
-  return (thePose.checks || []).some(function (check) { return check.side === "bent"; });
-}
-
-// The left and right scores of this try: { side, leftScore, rightScore }
-function sidesOfThisTry(average) {
-  const answer = { side: null, leftScore: null, rightScore: null };
-  if (average === null || pose.positions) {
-    return answer;
-  }
-  if (oneSided(pose)) {
-    if (bentFrames.left + bentFrames.right < 10) {
-      return answer;   // we couldn't tell which leg was bent
-    }
-    answer.side = bentFrames.left > bentFrames.right ? "left" : "right";
-    const other = answer.side === "left" ? "right" : "left";
-    const before = typeof poseStats === "function" ? poseStats(pose.id) : null;
-    const otherTry = before && before.sides ? before.sides[other] : null;
-    // Only compare with the other leg if it was done today
-    if (otherTry && typeof dayKey === "function" && otherTry.date === dayKey()) {
-      answer[answer.side + "Score"] = average;
-      answer[other + "Score"] = otherTry.score;
-    }
-    return answer;
-  }
-  if (sideScores.left.time >= 2 && sideScores.right.time >= 2) {
-    answer.leftScore = Math.round(sideScores.left.total / sideScores.left.time);
-    answer.rightScore = Math.round(sideScores.right.total / sideScores.right.time);
-  }
-  return answer;
-}
-
-// Save this try (progress.js) and get back what changed: last time,
-// personal best, new badges. Gives null if progress.js isn't there.
-function saveThisTry(average, holdSeconds) {
-  const sides = sidesOfThisTry(average);
-  let saved = null;
-  if (typeof recordPoseResult === "function") {
-    try {
-      saved = recordPoseResult({
-        poseId: pose.id,
-        poseName: pose.sanskrit,
-        avgScore: average,
-        bestScore: bestMoment,
-        holdSeconds: holdSeconds,
-        leftScore: sides.leftScore,
-        rightScore: sides.rightScore,
-        side: sides.side,
-        seconds: Math.round(now() - startedAt)
-      });
-    } catch (error) {
-      console.warn("Couldn't save this try:", error);
-    }
-  }
-  return { saved: saved, sides: sides };
-}
-
-// Are personal-best banners and badges wanted? (Settings: celebrations)
-function celebrationsOn() {
-  try {
-    return typeof getSetting !== "function" || getSetting("celebrations") !== false;
-  } catch (error) {
-    return true;
-  }
-}
-
-function averageScore() {
-  return scoreTime > 0 ? Math.round(scoreTotal / scoreTime) : null;
-}
-
-
 // ----- Stage 4: done! -----
 function finish() {
   stage = "done";
@@ -959,15 +807,13 @@ function finish() {
   held = holdTime;
   updateTimer("Done!");
   showStep("Well done!", "You held " + pose.sanskrit + " for " + holdTime + " seconds.");
-  const average = averageScore();
-  const tried = saveThisTry(average, holdTime);
-  const best = tried.saved && tried.saved.isPersonalBest && celebrationsOn();
-  sayFresh(wellDoneName() + " " + heldFor(pose, holdTime) + " " + (best ? SAY.newBest + " " : "") + SAY.relax);
-  showResult(average, tried, true);
+  sayFresh(wellDoneName() + " " + heldFor(pose, holdTime) + " " + SAY.relax);
+  showResult();
 }
 
 // The average score screen, a moment after "Done!"
-function showResult(average, tried, heldTheGoal) {
+function showResult() {
+  const average = scoreTime > 0 ? Math.round(scoreTotal / scoreTime) : null;
   const band = average === null ? "" : average >= 80 ? "great" : average >= 50 ? "ok" : "low";
   const message = average === null ? "We couldn't measure your pose clearly this time." :
     average >= 90 ? "Excellent! Your pose was very steady." :
@@ -980,224 +826,11 @@ function showResult(average, tried, heldTheGoal) {
   document.getElementById("result-number").textContent = average === null ? "–" : average;
   document.getElementById("result-score").dataset.band = band;
   document.getElementById("result-message").textContent = message;
-  showResultExtras(average, tried || { saved: null, sides: {} }, heldTheGoal);
   setTimeout(function () {
     if (stage === "done") {   // (not if you pressed Restart in the meantime)
       resultBox.hidden = false;
-      revealBadges();
     }
   }, 1200);
-}
-
-
-// ----- The extras on the result screen -----
-const resultCompare = document.getElementById("result-compare");
-const resultBest = document.getElementById("result-best");
-const resultBadges = document.getElementById("result-badges");
-const resultBalance = document.getElementById("result-balance");
-const reminderCard = document.getElementById("result-reminder");
-const reminderInput = document.getElementById("reminder-time");
-const reminderButton = document.getElementById("reminder-add");
-const reminderSkip = document.getElementById("reminder-skip");
-const reminderNote = document.getElementById("reminder-note");
-const bestChip = document.getElementById("best-chip");
-const REMINDER_ASKED_NAME = "yogaBuddyReminderAsked";   // the day we last offered the reminder
-let badgesToShow = [];
-let badgeTimer = null;
-
-function showResultExtras(average, tried, heldTheGoal) {
-  const saved = tried.saved;
-  const party = celebrationsOn();
-
-  // "Last time: 72  +6"
-  if (resultCompare) {
-    resultCompare.hidden = true;
-    resultCompare.textContent = "";
-    if (saved && saved.lastScore !== null && average !== null) {
-      const words = document.createElement("span");
-      words.textContent = lastTimeText(saved.lastScore);
-      const change = document.createElement("span");
-      const gap = average - saved.lastScore;
-      change.className = "result-change " + (gap > 0 ? "up" : gap < 0 ? "down" : "same");
-      change.textContent = gap > 0 ? gap + " up" : gap < 0 ? Math.abs(gap) + " down" : "same";
-      change.setAttribute("aria-label", gap > 0 ? gap + " points better" : gap < 0 ? Math.abs(gap) + " points lower" : "the same");
-      resultCompare.append(words, change);
-      resultCompare.hidden = false;
-    }
-  }
-
-  // "New personal best"
-  if (resultBest) {
-    resultBest.hidden = !(party && saved && saved.isPersonalBest);
-    if (!resultBest.hidden) {
-      resultBest.textContent = "New personal best! Your old best was " + saved.previousBest + ".";
-    }
-  }
-
-  // New badges: shown one by one once the card is open
-  clearTimeout(badgeTimer);
-  badgesToShow = party && saved && saved.newBadges ? saved.newBadges.slice() : [];
-  if (resultBadges) {
-    resultBadges.textContent = "";
-    resultBadges.hidden = true;
-  }
-
-  // Left and right
-  if (resultBalance) {
-    const sides = tried.sides || {};
-    const line = typeof balanceInsight === "function" && typeof sides.leftScore === "number"
-      ? balanceInsight([{ poseName: pose.sanskrit, leftScore: sides.leftScore, rightScore: sides.rightScore }])
-      : null;
-    resultBalance.textContent = line || "";
-    resultBalance.hidden = !line;
-  }
-
-  showReminderOffer(average, heldTheGoal);
-  updateBestChip();
-}
-
-// Reveal the new badges one at a time
-function revealBadges() {
-  if (!resultBadges || !badgesToShow.length) {
-    return;
-  }
-  resultBadges.hidden = false;
-  const title = document.createElement("p");
-  title.className = "result-badges-title";
-  title.textContent = badgesToShow.length === 1 ? "New badge" : "New badges";
-  resultBadges.append(title);
-  const list = badgesToShow.slice();
-  badgesToShow = [];
-  let i = 0;
-  function next() {
-    if (i >= list.length || stage !== "done") {
-      return;
-    }
-    resultBadges.append(badgeChip(list[i]));
-    if (i === 0) {
-      say(badgeSay(list[i].title));   // the coach says the first one (phone voice for new words)
-    }
-    i++;
-    badgeTimer = setTimeout(next, 900);
-  }
-  badgeTimer = setTimeout(next, 500);
-}
-
-function badgeChip(badge) {
-  const chip = document.createElement("div");
-  chip.className = "badge-chip";
-  const medal = document.createElement("span");
-  medal.className = "badge-medal";
-  medal.setAttribute("aria-hidden", "true");
-  const words = document.createElement("span");
-  words.className = "badge-words";
-  const name = document.createElement("b");
-  name.textContent = badge.title;
-  const text = document.createElement("small");
-  text.textContent = badge.text;
-  words.append(name, text);
-  chip.append(medal, words);
-  return chip;
-}
-
-// "Best 84" next to the live score (practice.js calls it with the pose's
-// id before Start; after a try, the coach calls it itself)
-export function updateBestChip(poseId) {
-  const id = poseId || (pose ? pose.id : null);
-  if (!bestChip || !id) {
-    return;
-  }
-  const stats = typeof poseStats === "function" ? poseStats(id) : null;
-  const best = stats ? stats.bestScore : null;
-  bestChip.textContent = best === null ? "" : "Best " + best;
-  bestChip.hidden = best === null;
-}
-
-
-// ----- "Set tomorrow's reminder?" -----
-// Offered after a good try (score 60+ or the hold done), when no reminder
-// time is saved yet, at most once a day.
-function readSettingSafe(name, fallback) {
-  try {
-    return typeof getSetting === "function" ? getSetting(name) : fallback;
-  } catch (error) {
-    return fallback;
-  }
-}
-
-function showReminderOffer(average, heldTheGoal) {
-  if (!reminderCard) {
-    return;
-  }
-  reminderCard.hidden = true;
-  if (typeof addReminderToCalendar !== "function" || typeof setSetting !== "function") {
-    return;
-  }
-  const goodTry = (average !== null && average >= 60) || heldTheGoal;
-  const savedTime = readSettingSafe("reminderTime", "") || "";
-  let askedToday = false;
-  try {
-    askedToday = localStorage.getItem(REMINDER_ASKED_NAME) === (typeof dayKey === "function" ? dayKey() : "");
-  } catch (error) {
-    askedToday = false;
-  }
-  if (!goodTry || savedTime !== "" || askedToday) {
-    return;
-  }
-  reminderInput.value = /^\d{2}:\d{2}$/.test(savedTime) ? savedTime : anHourEarlier();
-  reminderNote.textContent = "";
-  reminderButton.disabled = false;
-  reminderCard.hidden = false;
-  rememberAskedToday();
-}
-
-function rememberAskedToday() {
-  try {
-    localStorage.setItem(REMINDER_ASKED_NAME, typeof dayKey === "function" ? dayKey() : "");
-  } catch (error) {
-    // storage blocked: we may ask again
-  }
-}
-
-// One hour before now, rounded to the nearest half hour, e.g. 18:47 → "18:00"
-function anHourEarlier() {
-  const d = new Date();
-  let minutes = d.getHours() * 60 + d.getMinutes() - 60;
-  minutes = Math.round(minutes / 30) * 30;
-  minutes = ((minutes % 1440) + 1440) % 1440;
-  return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
-}
-
-if (reminderButton) {
-  reminderButton.addEventListener("click", async function () {
-    const hhmm = reminderInput.value;
-    if (!/^\d{2}:\d{2}$/.test(hhmm)) {
-      reminderNote.textContent = "Pick a time first.";
-      return;
-    }
-    reminderButton.disabled = true;
-    let how = "failed";
-    try {
-      how = await addReminderToCalendar(hhmm);   // reminders.js (inside the tap, for iPhones)
-    } catch (error) {
-      how = "failed";
-    }
-    if (how === "shared" || how === "downloaded") {
-      try { setSetting("reminderTime", hhmm); } catch (error) { /* storage blocked */ }
-      reminderNote.textContent = how === "shared"
-        ? "Done. Tap Add in your calendar to keep it."
-        : "Saved. Open the file to add it to your calendar.";
-    } else {
-      reminderButton.disabled = false;
-      reminderNote.textContent = "That didn't work on this phone. You can set it later in Settings.";
-    }
-  });
-}
-
-if (reminderSkip) {
-  reminderSkip.addEventListener("click", function () {
-    reminderCard.hidden = true;
-  });
 }
 
 // "Practice again" on the result screen does the same as the Restart button
@@ -1212,11 +845,9 @@ function finishFlow(before) {
   showStep("Round complete!", "Well done! You finished " + roundsDone(pose) + ".");
   flowProgress.hidden = true;
   showRoundBanner("✓ Round " + pose.rounds + " complete");
-  const average = averageScore();
-  const tried = saveThisTry(average, 0);
   // A flow can end with its own words ("restSay"), e.g. the bedtime flow ends lying down
   speak(before + SAY.roundComplete + " " + SAY.wellDone + " " + finishedFlow(pose) + " " + (pose.restSay || SAY.restNow));
-  showResult(average, tried, false);
+  showResult();
 }
 
 

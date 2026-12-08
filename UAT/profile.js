@@ -62,9 +62,9 @@ const QUESTIONS = [
     hint: "Tap one.",
     html: `
       <div class="option-list">
-        <label class="option"><input type="radio" name="gender" value="Male"><span>Male</span></label>
-        <label class="option"><input type="radio" name="gender" value="Female"><span>Female</span></label>
-        <label class="option"><input type="radio" name="gender" value="Other"><span>Other</span></label>
+        <label class="option"><input type="radio" name="gender" value="Male"><span>👦 Male</span></label>
+        <label class="option"><input type="radio" name="gender" value="Female"><span>👧 Female</span></label>
+        <label class="option"><input type="radio" name="gender" value="Other"><span>🙂 Other</span></label>
       </div>`,
     answer: function () {
       const chosen = document.querySelector("input[name=gender]:checked");

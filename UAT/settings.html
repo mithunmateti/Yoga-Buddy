@@ -7,7 +7,7 @@
   <title>Settings – Yoga Buddy</title>
 
   <!-- So it looks and opens like an app when added to a phone's home screen -->
-  <meta name="theme-color" content="#F4EEE3">
+  <meta name="theme-color" content="#FBF8F3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Yoga Buddy">
@@ -15,26 +15,30 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="icon" href="images/favicon.png">
 
-  <!-- Fonts from Google Fonts: Young Serif (headings, numbers) and Figtree (text) -->
+  <!-- Plus Jakarta Sans font from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261207a">
-  <link rel="stylesheet" href="pages.css?v=20261207a">
+  <link rel="stylesheet" href="style.css?v=20261123b">
   <!-- Light or dark mode, set before anything is drawn (theme.js) -->
-  <script src="theme.js?v=20261207a"></script>
+  <script src="theme.js?v=20261123b"></script>
 </head>
-<body class="settings-body has-tab-bar">
-  <!-- SCREEN 4: SETTINGS (a tab: Today | Poses | Progress | Settings) -->
+<body class="settings-body">
+  <!-- SCREEN 4: SETTINGS -->
+  <!-- App bar: round Back button, and the screen's name -->
+  <header class="app-bar">
+    <a class="icon-button" href="index.html" aria-label="Back to home">‹</a>
+    <span class="app-bar-title">Settings</span>
+    <span class="icon-button-space"></span>
+  </header>
+
   <!-- The parts below are filled in by settings-page.js -->
   <main class="page settings-page">
 
-    <p class="page-kicker">Settings</p>
-
-    <!-- Who is using the app: an ink stamp with the first letter -->
+    <!-- Who is using the app -->
     <section class="profile-card">
-      <span id="settings-avatar" class="stamp" aria-hidden="true"></span>
+      <span id="settings-avatar" class="avatar big-avatar" aria-hidden="true"></span>
       <div>
         <h1 id="settings-name"></h1>
         <p id="settings-details" class="settings-sub"></p>
@@ -43,7 +47,7 @@
 
     <!-- 1. Your details: change name, age, gender -->
     <h2 class="section-title">Your details</h2>
-    <form id="details-form" class="settings-card" novalidate>
+    <form id="details-form" class="info-card settings-card" novalidate>
       <label class="field">
         <span>Name</span>
         <input id="edit-name" class="big-input" type="text" maxlength="30" autocomplete="off">
@@ -52,154 +56,77 @@
         <span>Age</span>
         <input id="edit-age" class="big-input" type="number" inputmode="numeric" min="4" max="110">
       </label>
-      <div class="field" role="group" aria-labelledby="gender-label">
-        <span id="gender-label">Gender</span>
-        <div class="segmented" role="radiogroup" aria-labelledby="gender-label">
-          <label><input type="radio" name="edit-gender" value="Male"><span>Male</span></label>
-          <label><input type="radio" name="edit-gender" value="Female"><span>Female</span></label>
-          <label><input type="radio" name="edit-gender" value="Other"><span>Other</span></label>
+      <div class="field">
+        <span>Gender</span>
+        <div class="segmented" role="radiogroup" aria-label="Gender">
+          <label><input type="radio" name="edit-gender" value="Male"><span>👦 Male</span></label>
+          <label><input type="radio" name="edit-gender" value="Female"><span>👧 Female</span></label>
+          <label><input type="radio" name="edit-gender" value="Other"><span>🙂 Other</span></label>
         </div>
       </div>
       <p id="details-message" class="settings-message" role="status"></p>
       <button class="button wide" type="submit">Save changes</button>
     </form>
 
-    <!-- My practice: focus, body care, session length, reminder -->
-    <h2 class="section-title">My practice</h2>
-    <div class="settings-card practice-settings">
-
-      <fieldset class="choice-group" id="focus-group">
-        <legend>My focus</legend>
-        <p class="choice-hint">Pick one thing you want most from yoga.</p>
-        <div class="pick-row">
-          <label class="pick"><input type="radio" name="focus" value=""><span>No focus</span></label>
-          <label class="pick"><input type="radio" name="focus" value="back"><span>Healthy back</span></label>
-          <label class="pick"><input type="radio" name="focus" value="hips"><span>Loose hips</span></label>
-          <label class="pick"><input type="radio" name="focus" value="balance"><span>Balance</span></label>
-          <label class="pick"><input type="radio" name="focus" value="calm"><span>Calm</span></label>
-          <label class="pick"><input type="radio" name="focus" value="strength"><span>Strength</span></label>
-          <label class="pick"><input type="radio" name="focus" value="desk"><span>Desk stretch</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="choice-group" id="limits-group">
-        <legend>Look after my body</legend>
-        <p class="choice-hint">Tick anything to be careful about. Yoga Buddy will warn you on poses that need care. This is general advice, not medical advice.</p>
-        <div id="limits-list" class="limit-list"></div>
-      </fieldset>
-
-      <fieldset class="choice-group" id="minutes-group">
-        <legend>Session length</legend>
-        <div class="segmented" role="radiogroup" aria-label="Session length">
-          <label><input type="radio" name="sessionMinutes" value="2"><span>2 min</span></label>
-          <label><input type="radio" name="sessionMinutes" value="5"><span>5 min</span></label>
-          <label><input type="radio" name="sessionMinutes" value="10"><span>10 min</span></label>
-          <label><input type="radio" name="sessionMinutes" value="20"><span>20 min</span></label>
-        </div>
-      </fieldset>
-
-      <div class="choice-group" id="reminder-group">
-        <label class="choice-legend" for="reminder-time">Daily reminder</label>
-        <div class="reminder-row">
-          <input id="reminder-time" class="big-input" type="time">
-          <button id="reminder-clear" class="button secondary-button reminder-clear" type="button">Clear</button>
-        </div>
-        <button id="reminder-add" class="button wide secondary-button" type="button">Add to my calendar</button>
-        <p id="reminder-message" class="settings-message" role="status"></p>
-        <p class="choice-hint">Websites can't ring your phone by themselves. Your phone's Calendar will remind you instead.</p>
-      </div>
-    </div>
-
-    <!-- What shows and what celebrates -->
-    <h2 class="section-title">Show and cheer</h2>
-    <div class="settings-card rows">
-      <label class="setting-row">
-        <span class="setting-text">
-          <b>Show my streak</b>
-          <small>Show your days in a row on the home screen.</small>
-        </span>
-        <input id="show-streak-switch" class="switch" type="checkbox" role="switch">
-      </label>
-      <label class="setting-row">
-        <span class="setting-text">
-          <b>Celebrations and badges</b>
-          <small>Cheer for personal bests and new badges.</small>
-        </span>
-        <input id="celebrations-switch" class="switch" type="checkbox" role="switch">
-      </label>
-    </div>
-
     <!-- 2. The voice coach -->
     <h2 class="section-title">Voice coach</h2>
-    <div class="settings-card rows">
+    <div class="info-card settings-card">
       <label class="setting-row">
         <span class="setting-text">
-          <b>Voice</b>
+          <b>🔊 Voice</b>
           <small>When it's off, the tips are only shown on screen.</small>
         </span>
         <input id="voice-switch" class="switch" type="checkbox" role="switch">
       </label>
       <div class="setting-row stacked">
-        <span id="speed-label" class="setting-text"><b>Speed</b></span>
-        <div class="segmented" role="radiogroup" aria-labelledby="speed-label">
-          <label><input type="radio" name="speed" value="slow"><span>Slow</span></label>
+        <span class="setting-text"><b>Speed</b></span>
+        <div class="segmented" role="radiogroup" aria-label="Voice speed">
+          <label><input type="radio" name="speed" value="slow"><span>🐢 Slow</span></label>
           <label><input type="radio" name="speed" value="normal"><span>Normal</span></label>
-          <label><input type="radio" name="speed" value="fast"><span>Fast</span></label>
+          <label><input type="radio" name="speed" value="fast"><span>🐇 Fast</span></label>
         </div>
       </div>
-      <button id="test-voice" class="button wide secondary-button" type="button"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span id="test-voice-label">Test the voice</span></button>
-    </div>
-
-    <!-- AI photo coach: the one thing that leaves the phone, so it says so plainly -->
-    <h2 class="section-title">AI photo coach</h2>
-    <div class="settings-card rows">
-      <label class="setting-row">
-        <span class="setting-text">
-          <b>AI photo coach</b>
-          <small>Sends one photo of you to Google Gemini during a hold to get a tip. Off by default. Everything else stays on your phone.</small>
-        </span>
-        <input id="ai-buddy-switch" class="switch" type="checkbox" role="switch">
-      </label>
+      <button id="test-voice" class="button wide secondary-button" type="button">▶ Test the voice</button>
     </div>
 
     <!-- Light or dark mode (theme.js saves the choice) -->
     <h2 class="section-title">Appearance</h2>
-    <div class="settings-card rows">
+    <div class="info-card settings-card">
       <div class="setting-row stacked">
-        <span id="theme-label" class="setting-text">
-          <b>Colours</b>
+        <span class="setting-text">
+          <b>🎨 Colours</b>
           <small>Auto follows your phone or laptop's own light or dark setting.</small>
         </span>
-        <div class="segmented" role="radiogroup" aria-labelledby="theme-label">
-          <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
-          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
-          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        <div class="segmented" role="radiogroup" aria-label="Light or dark mode">
+          <label><input type="radio" name="theme" value="auto"><span>✨ Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span>☀️ Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>🌙 Dark</span></label>
         </div>
       </div>
     </div>
 
     <!-- 3. Progress -->
     <h2 class="section-title">Your progress</h2>
-    <div class="settings-card rows">
+    <div class="info-card settings-card">
       <div class="setting-row">
         <span class="setting-text">
-          <b>Streak</b>
-          <small id="streak-summary" class="num"></small>
+          <b>🔥 Streak</b>
+          <small id="streak-summary"></small>
         </span>
       </div>
       <div class="setting-row stacked">
         <span class="setting-text">
-          <b>Daily goal</b>
+          <b>🎯 Daily goal</b>
           <small id="goal-hint">Practise this long each day to keep your streak.</small>
         </span>
         <p class="goal-value" id="goal-value"></p>
         <div class="goal-slider-wrap">
           <input id="goal-slider" class="goal-slider" type="range" min="5" max="90" step="5" aria-label="Daily goal in minutes">
-          <span id="goal-mark" class="goal-mark" title="Recommended" aria-hidden="true"></span>
+          <span id="goal-mark" class="goal-mark" title="Recommended">⭐</span>
         </div>
         <div class="goal-scale"><span>5 min</span><span>45 min</span><span>1 h 30</span></div>
       </div>
-      <p id="streak-warning" class="sheet-warning" role="status" hidden>
+      <p id="streak-warning" class="sheet-warning" hidden>
         This sets your streak and this week's days back to 0. Your name and settings stay.
       </p>
       <button id="reset-streak" class="button wide secondary-button" type="button">Reset streak</button>
@@ -207,36 +134,26 @@
 
     <!-- 4. Switch person: removes everything saved about this person -->
     <h2 class="section-title">Someone else's turn?</h2>
-    <div class="settings-card">
-      <p class="settings-sub">Switch person removes the name, age, gender, streak, badges, hold times and settings saved on this device. The next person starts fresh.</p>
-      <p id="switch-warning" class="sheet-warning" role="status" hidden>Are you sure? This can't be undone.</p>
+    <div class="info-card settings-card">
+      <p class="settings-sub">Switch person removes the name, age, gender, streak, hold times and settings saved on this device. The next person starts fresh.</p>
+      <p id="switch-warning" class="sheet-warning" hidden>Are you sure? This can't be undone.</p>
       <button id="switch-person" class="button wide switch-button" type="button">Switch person</button>
     </div>
 
-    <p class="settings-about">Yoga Buddy. Made for the science fair.</p>
+    <p class="settings-about">Yoga Buddy · made for the science fair 🧘</p>
   </main>
 
-  <!-- Bottom tab bar (same as index.html). Settings is the page you are on. -->
-  <nav class="tab-bar" aria-label="Main">
-    <a class="tab-bar-item" href="index.html"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17h18"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 6v2.5M5.6 9.6l1.8 1.8M18.4 9.6l-1.8 1.8M6 21h12"/></svg><span>Today</span></a>
-    <a class="tab-bar-item" href="index.html?go=poses"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v7M6 9.5l6 1.5 6-1.5M12 14.5l-3.5 6M12 14.5l3.5 6"/></svg><span>Poses</span></a>
-    <a class="tab-bar-item" href="index.html?go=progress"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19h16"/><path d="M5 15l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7h4v4"/></svg><span>Progress</span></a>
-    <a class="tab-bar-item" href="settings.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a>
-  </nav>
-
-  <script src="settings.js?v=20261207a"></script>
-  <script src="safety.js?v=20261207a"></script>
-  <script src="reminders.js?v=20261207a"></script>
-  <script src="profile.js?v=20261207a"></script>
-  <script src="poses.js?v=20261207a"></script>
-  <script src="poses-standing.js?v=20261207a"></script>
-  <script src="poses-sitting.js?v=20261207a"></script>
-  <script src="poses-kneeling.js?v=20261207a"></script>
-  <script src="poses-supine.js?v=20261207a"></script>
-  <script src="poses-prone.js?v=20261207a"></script>
-  <script src="poses-arm-support.js?v=20261207a"></script>
-  <script src="flows.js?v=20261207a"></script>
-  <script src="progress.js?v=20261207a"></script>
-  <script type="module" src="settings-page.js?v=20261207a"></script>
+  <script src="settings.js?v=20261123b"></script>
+  <script src="profile.js?v=20261123b"></script>
+  <script src="poses.js?v=20261123b"></script>
+  <script src="poses-standing.js?v=20261123b"></script>
+  <script src="poses-sitting.js?v=20261123b"></script>
+  <script src="poses-kneeling.js?v=20261123b"></script>
+  <script src="poses-supine.js?v=20261123b"></script>
+  <script src="poses-prone.js?v=20261123b"></script>
+  <script src="poses-arm-support.js?v=20261123b"></script>
+  <script src="flows.js?v=20261123b"></script>
+  <script src="progress.js?v=20261123b"></script>
+  <script type="module" src="settings-page.js?v=20261123b"></script>
 </body>
 </html>

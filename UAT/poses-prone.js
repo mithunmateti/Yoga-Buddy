@@ -33,13 +33,6 @@ POSES.push(
     image: "images/salabhasana.webp",
     view: "side",
     camera: "Put the camera low, near the floor, and lie sideways to it.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Lift only a little. Never force it." },
-      { limit: "pregnancy", level: "avoid", text: "Skip lying on your tummy." },
-      { limit: "neck", level: "care", text: "Look down at the floor." },
-      { limit: "bloodpressure", level: "care", text: "Come up slowly." }
-    ],
     safety: "Lift only a little and never force it. Skip it if you have back pain or are pregnant.",
     steps: [
       { text: "Lie on your stomach, sideways to the camera.",       waitFor: [] },
@@ -86,13 +79,6 @@ POSES.push(
     image: "images/ardhabhujangasana.webp",
     view: "side",
     camera: "Put the camera low, near the floor, and lie sideways to it.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Lift only a little." },
-      { limit: "wrist", level: "care", text: "Keep your weight off your hands." },
-      { limit: "pregnancy", level: "avoid", text: "Skip lying on your tummy." },
-      { limit: "shoulder", level: "care", text: "Keep your shoulders away from your ears." }
-    ],
     safety: "Lift only as high as feels easy for your back. Skip it if you have back pain or are pregnant.",
     steps: [
       { text: "Lie on your stomach, sideways to the camera.",       waitFor: ["Legs on floor"] },

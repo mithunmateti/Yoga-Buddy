@@ -32,13 +32,6 @@ POSES.push(
     image: "images/phalakasana.webp",
     view: "side",
     camera: "Put the camera low, near the floor, and turn sideways to it.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "wrist", level: "care", text: "Come down to your knees or make fists if your wrists hurt." },
-      { limit: "shoulder", level: "care", text: "Rest on your knees if your shoulders feel tired." },
-      { limit: "pregnancy", level: "care", text: "Keep your knees down, or skip it." },
-      { limit: "back", level: "care", text: "Keep your tummy gently firm. Rest if your back sags." }
-    ],
     safety: "Drop your knees to the floor whenever you need a rest. Skip it or go gently if your wrists, shoulders or back hurt.",
     steps: [
       { text: "Come onto your hands and knees, sideways to the camera.", waitFor: [] },
@@ -86,13 +79,6 @@ POSES.push(
     image: "images/chaturanga.webp",
     view: "side",
     camera: "Put the camera low, near the floor, and turn sideways to it.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "wrist", level: "avoid", text: "Skip it if your wrists hurt." },
-      { limit: "shoulder", level: "avoid", text: "Skip it if your shoulders hurt." },
-      { limit: "pregnancy", level: "avoid", text: "Skip this one." },
-      { limit: "back", level: "care", text: "Keep your knees down if your back hurts." }
-    ],
     safety: "This is hard, so keep your knees down until you feel strong. Skip it if your wrists, elbows or shoulders hurt.",
     steps: [
       { text: "Start in Plank, sideways to the camera.",                waitFor: [] },
@@ -131,13 +117,6 @@ POSES.push(
     image: "images/vasisthasana.webp",
     view: "front",
     camera: "Put the camera low, near the floor. Face it with your chest.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "wrist", level: "avoid", text: "Skip it if your wrists hurt." },
-      { limit: "shoulder", level: "avoid", text: "Skip it if your shoulders hurt." },
-      { limit: "balance", level: "care", text: "Rest your bottom knee on the floor." },
-      { limit: "pregnancy", level: "care", text: "Keep your bottom knee down, or skip it." }
-    ],
     safety: "Rest your bottom knee on the floor for an easier version. Skip it if your wrists or shoulders hurt.",
     steps: [
       { text: "Start in Plank with your chest facing the camera.",        waitFor: [] },

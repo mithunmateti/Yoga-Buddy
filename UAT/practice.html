@@ -8,7 +8,7 @@
 
   <!-- So it looks and opens like an app when added to a phone's home screen.
        The practice screen is dark, so the camera picture stands out. -->
-  <meta name="theme-color" content="#15151C">
+  <meta name="theme-color" content="#0F1A1A">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Yoga Buddy">
@@ -17,85 +17,59 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="icon" href="images/favicon.png">
 
-  <!-- Fonts from Google Fonts: Young Serif (headings, numbers) and Figtree (text).
-       Plus Jakarta Sans is still used by the recording and share-picture drawings. -->
+  <!-- Plus Jakarta Sans font from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261207a">
-  <!-- The practice screen's own look ("Morning mat", night version): start
-       panel, live HUD, bottom control bar, sheets and the result screen. -->
-  <link rel="stylesheet" href="practice.css?v=20261207a">
+  <link rel="stylesheet" href="style.css?v=20261123b">
 </head>
 <body class="practice-body">
-  <!-- SCREEN 3: PRACTICE (dark). practice.css has the look. -->
+  <!-- SCREEN 3: PRACTICE (dark) -->
   <main class="practice-page">
 
-    <!-- Before Start: the top bar (Back, the pose name, TV).
-         After Start on a phone held upright, the same buttons become the
-         bottom control bar (Back, Restart, Record, TV), in thumb reach. -->
+    <!-- Top bar: Back and Restart buttons, and the pose name -->
     <div class="practice-top">
-      <a id="back-button" class="icon-button ctrl" href="index.html" aria-label="Back">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
-        <span class="ctrl-word" aria-hidden="true">Back</span>
-      </a>
-      <div class="practice-heading">
-        <p class="practice-overline">Practice</p>
-        <h1 id="pose-name" class="practice-title"></h1>
-      </div>
+      <a id="back-button" class="icon-button" href="index.html" aria-label="Back">‹</a>
+      <h1 id="pose-name" class="practice-title"></h1>
       <!-- Restart only appears after Start is pressed -->
-      <button id="restart-button" class="ctrl restart-button" type="button" hidden>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>
-        <span class="ctrl-word">Restart</span>
-      </button>
-      <!-- Record my practice (recorder.js): during the pose -->
-      <button id="record-button" class="ctrl record-button" type="button" aria-pressed="false" title="Start or stop recording">
-        <span class="record-icon" aria-hidden="true"></span><span class="record-word ctrl-word">Record</span>
+      <button id="restart-button" class="button small-button secondary-button" hidden>↻ Restart</button>
+      <!-- Record my practice (recorder.js): before Start or during the pose -->
+      <button id="record-button" class="record-button" type="button" aria-pressed="false" title="Start or stop recording">
+        <span class="record-icon" aria-hidden="true"></span><span class="record-word">Record</span>
       </button>
       <!-- Show it on a TV (cast.js) -->
-      <button id="cast-button" class="icon-button ctrl cast-button" type="button" aria-label="Show on a TV" title="Show on a TV">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>
-        <span class="ctrl-word" aria-hidden="true">TV</span>
-      </button>
+      <button id="cast-button" class="icon-button cast-button" type="button" aria-label="Show on a TV" title="Show on a TV">📺</button>
     </div>
 
     <!-- How to show the app on a TV, when the browser can't cast by itself -->
-    <div id="cast-help" class="cast-help sheet" role="dialog" aria-modal="true" aria-labelledby="cast-help-title" hidden>
-      <div class="cast-help-card sheet-card">
-        <p class="sheet-overline">On a big screen</p>
-        <h2 id="cast-help-title">Show Yoga Buddy on a TV</h2>
+    <div id="cast-help" class="cast-help" role="dialog" aria-modal="true" aria-labelledby="cast-help-title" hidden>
+      <div class="cast-help-card">
+        <h2 id="cast-help-title">📺 Show Yoga Buddy on a TV</h2>
         <p>Use your phone's own screen mirroring. The TV and the phone must be on the same Wi-Fi.</p>
-        <ol class="cast-ways">
-          <li class="cast-way">
-            <b>iPhone or iPad</b>
-            <span>Swipe down from the top-right corner, tap <b>Screen Mirroring</b>, then choose your Apple TV or AirPlay TV.</span>
-          </li>
-          <li class="cast-way">
-            <b>Android</b>
-            <span>Swipe down from the top twice, tap <b>Cast</b>, <b>Smart View</b> or <b>Screen Cast</b>, then choose your TV.</span>
-          </li>
-          <li class="cast-way">
-            <b>Laptop (Chrome)</b>
-            <span>Click <b>&#8942;</b> at the top-right, then <b>Cast, save and share</b>, then <b>Cast&hellip;</b>, and choose your TV.</span>
-          </li>
-        </ol>
+        <div class="cast-way">
+          <b>iPhone or iPad</b>
+          <span>Swipe down from the top-right corner → <b>Screen Mirroring</b> → choose your Apple TV or AirPlay TV.</span>
+        </div>
+        <div class="cast-way">
+          <b>Android</b>
+          <span>Swipe down from the top twice → <b>Cast</b>, <b>Smart View</b> or <b>Screen Cast</b> → choose your TV.</span>
+        </div>
+        <div class="cast-way">
+          <b>Laptop (Chrome)</b>
+          <span>Click <b>⋮</b> at the top-right → <b>Cast, save and share</b> → <b>Cast…</b> → choose your TV.</span>
+        </div>
         <button id="cast-help-close" class="button wide" type="button">Got it</button>
       </div>
     </div>
 
-    <!-- The video is ready, and other recording messages (recorder.js) -->
-    <div id="clip-sheet" class="cast-help sheet" role="dialog" aria-modal="true" aria-labelledby="clip-title" hidden>
-      <div class="cast-help-card sheet-card">
-        <span class="sheet-mark" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="6.5" width="13" height="11" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg>
-        </span>
-        <h2 id="clip-title">Your practice video</h2>
+    <!-- The video is ready (recorder.js) -->
+    <div id="clip-sheet" class="cast-help" role="dialog" aria-modal="true" aria-labelledby="clip-title" hidden>
+      <div class="cast-help-card">
+        <h2 id="clip-title">🎥 Your practice video</h2>
         <p id="clip-text"></p>
-        <div class="sheet-actions">
-          <button id="clip-save" class="button wide" type="button">Save to Photos</button>
-          <button id="clip-close" class="button wide secondary-button" type="button">Close</button>
-        </div>
+        <button id="clip-save" class="button wide" type="button">Save to Photos</button>
+        <button id="clip-close" class="button wide secondary-button" type="button">Close</button>
       </div>
     </div>
 
@@ -110,58 +84,50 @@
         <!-- Start screen: the camera and the voice only start when Start is pressed
              (browsers only let a page talk after you tap something) -->
         <div id="start-panel" class="start-panel">
-          <p class="start-overline">Before you start</p>
-          <h2>Ready when you are.</h2>
-          <ol class="start-steps">
-            <li>Turn your sound on, so you can hear the coach.</li>
-            <li>Stand your phone up against something steady.</li>
-            <li>Tap Start. You have 5 seconds to step back about 2 metres, so the camera sees you from head to feet.</li>
-          </ol>
-          <!-- A safety note for this pose, from the limits chosen in Settings (safety.js) -->
-          <div id="start-caution" class="start-caution" role="note" hidden></div>
-          <div class="start-actions">
-            <div class="start-buttons">
-              <button id="start-button" class="button big-button">Start</button>
-              <!-- Start and record a video of the practice (recorder.js) -->
-              <button id="start-record-button" class="button big-button record-start-button" type="button">
-                <span class="record-icon" aria-hidden="true"></span> Start and record
-              </button>
-            </div>
-            <label class="record-sound-choice">
-              <input id="record-sound" type="checkbox">
-              <span>Also record my microphone <small>The coach's voice is already in the video. The microphone adds the sound of the room, but on iPhone it can make the coach quieter.</small></span>
-            </label>
-            <p class="record-start-note">When you record, tap <b>Done</b> at the end and the video is saved to your phone.</p>
+          <h2>Ready?</h2>
+          <p>Turn your sound on. Press Start, then you have 5 seconds to step back about 2 metres (a little less with a phone), so the camera can see you from head to feet.</p>
+          <div class="start-buttons">
+            <button id="start-button" class="button big-button">Start</button>
+            <!-- Start and record a video of the practice (recorder.js) -->
+            <button id="start-record-button" class="button big-button record-start-button" type="button">
+              <span class="record-icon" aria-hidden="true"></span> Start recording
+            </button>
           </div>
+          <label class="record-sound-choice">
+            <input id="record-sound" type="checkbox">
+            <span>Also record my microphone <small>(the coach's voice is already in the video. The microphone adds the room, but on iPhone it can make the coach quiet.)</small></span>
+          </label>
+          <p class="record-start-note">With recording, tap <b>Done</b> at the end and the video is saved to your phone.</p>
         </div>
 
         <!-- The red light while recording. Tap it to stop. -->
         <button id="rec-light" class="rec-light" type="button" aria-label="Stop recording" hidden>
-          <span class="rec-dot" aria-hidden="true"></span><span class="rec-word">Rec</span> <span id="rec-clock">0:00</span><span class="rec-stop" aria-hidden="true"></span>
+          <span class="rec-dot" aria-hidden="true"></span> REC <span id="rec-clock">0:00</span> <span class="rec-stop">■ Stop</span>
         </button>
 
         <!-- The 5-second countdown after Start (coach.js). Hidden when empty. -->
         <p id="countdown" class="countdown"></p>
 
-        <!-- "Round complete" for a moment at the end of each round (coach.js) -->
+        <!-- "✓ Round complete" for a moment at the end of each round (coach.js) -->
         <p id="round-banner" class="round-banner" hidden></p>
 
-        <!-- Simple status message, e.g. "Starting camera…". Hidden when empty. -->
+        <!-- Simple status message, e.g. "Starting camera…". Hidden when empty.
+             Phase 8 will make it friendlier. -->
         <p id="status" class="camera-status"></p>
       </div>
 
-      <!-- Side panel (below the camera on a phone; floating words in full screen) -->
+      <!-- Side panel (below the camera on a phone) -->
       <aside class="practice-panel">
         <!-- Surya Namaskar: "Round 1 of 2 · 3/12" (coach.js). Shown on a phone in full screen. -->
         <p id="flow-progress" class="flow-progress" hidden></p>
 
-        <!-- The correction tip: what to fix, "Great!" or "Step back…".
-             A subtitle-style caption on a phone. Hidden when empty. -->
-        <p id="tip" class="tip-card" aria-live="polite"></p>
+        <!-- Big tip text: what to fix, "Great!" or "Step back…".
+             It is hidden when empty. -->
+        <p id="tip" class="tip-card"></p>
 
         <!-- The voice coach: which step we are on (the same words it says aloud) -->
         <div class="coach-card">
-          <p id="coach-label" class="coach-label">Voice coach</p>
+          <p id="coach-label" class="coach-label">Voice coach 🔊</p>
           <p id="coach-text" class="coach-text">Press Start to begin.</p>
           <!-- Surya Namaskar: a stick figure of the pose to do now (figure.js). Hidden when empty. -->
           <div id="coach-figure" class="coach-figure"></div>
@@ -179,15 +145,14 @@
           </div>
         </div>
 
-        <!-- The score (practice.js sets data-band: great, ok, low) -->
+        <!-- The score card changes colour with the score (practice.js sets data-band) -->
         <div id="score-card" class="score-card">
           <p class="score-label">Score</p>
           <p class="score-number"><span id="score">–</span><span class="score-out-of">/100</span></p>
-          <!-- Your best score in this pose so far (progress.js) -->
-          <p id="best-chip" class="best-chip" hidden></p>
         </div>
 
-        <!-- DEBUG: the measured angles. Only shown with ?debug in the address. -->
+        <!-- DEBUG (Phase 3): the measured angles, to help us check the targets.
+             We will hide this before the fair. -->
         <div class="debug-card">
           <h2>Angles (debug)</h2>
           <ul id="debug-angles"></ul>
@@ -197,69 +162,38 @@
     </div>
   </main>
 
-  <!-- After the hold: the average score, on paper (coach.js fills it in) -->
+  <!-- After the hold: the average score (coach.js fills it in) -->
   <div id="result" class="result" hidden>
     <div class="result-card" role="dialog" aria-labelledby="result-title">
-      <div class="result-body">
-        <p id="result-pose" class="result-kicker"></p>
-        <h2 id="result-title">Well done!</h2>
-        <div class="result-score-row">
-          <p id="result-score" class="result-score"><span id="result-number">–</span><span class="score-out-of">/100</span></p>
-          <div class="result-score-words">
-            <p class="result-label">Average score</p>
-            <!-- "Last time: 72  ▲ 6" (coach.js) -->
-            <p id="result-compare" class="result-compare" hidden></p>
-          </div>
-        </div>
-        <p id="result-best" class="result-best" role="status" hidden></p>
-        <p id="result-message" class="result-message"></p>
-        <!-- New badges, shown one by one (rewards.js) -->
-        <div id="result-badges" class="result-badges" aria-live="polite" hidden></div>
-        <!-- Left side and right side (rewards.js balanceInsight) -->
-        <p id="result-balance" class="result-balance" hidden></p>
-        <!-- Set tomorrow's reminder (reminders.js makes a calendar event) -->
-        <div id="result-reminder" class="result-reminder" hidden>
-          <h3>Same time tomorrow?</h3>
-          <p>A daily reminder makes it easy. It goes in your phone's calendar.</p>
-          <div class="reminder-row">
-            <input id="reminder-time" type="time" aria-label="Reminder time">
-            <button id="reminder-add" class="button" type="button">Add to calendar</button>
-          </div>
-          <p id="reminder-note" class="reminder-note" role="status"></p>
-          <button id="reminder-skip" class="reminder-skip" type="button">Not now</button>
-        </div>
-      </div>
-      <div class="result-actions">
-        <button id="result-again" class="button wide" type="button">Practice again</button>
-        <a id="result-done" class="button wide secondary-button" href="index.html">Done</a>
-      </div>
+      <p id="result-pose" class="result-kicker"></p>
+      <h2 id="result-title">Well done!</h2>
+      <p id="result-score" class="result-score"><span id="result-number">–</span><span class="score-out-of">/100</span></p>
+      <p class="result-label">Average score</p>
+      <p id="result-message" class="result-message"></p>
+      <button id="result-again" class="button wide" type="button">Practice again</button>
+      <a id="result-done" class="button wide secondary-button" href="index.html">Done</a>
     </div>
   </div>
 
   <!-- poses.js must load first, because practice.js uses the POSES list from it.
        figure.js draws the stick figures of the Surya Namaskar poses. -->
   <!-- profile.js asks for the name, age and gender first -->
-  <script src="settings.js?v=20261207a"></script>
-  <script src="profile.js?v=20261207a"></script>
-  <script src="poses.js?v=20261207a"></script>
-  <script src="poses-standing.js?v=20261207a"></script>
-  <script src="poses-sitting.js?v=20261207a"></script>
-  <script src="poses-kneeling.js?v=20261207a"></script>
-  <script src="poses-supine.js?v=20261207a"></script>
-  <script src="poses-prone.js?v=20261207a"></script>
-  <script src="poses-arm-support.js?v=20261207a"></script>
-  <script src="flows.js?v=20261207a"></script>
-  <script src="hold-time.js?v=20261207a"></script>
-  <script src="figure.js?v=20261207a"></script>
+  <script src="settings.js?v=20261123b"></script>
+  <script src="profile.js?v=20261123b"></script>
+  <script src="poses.js?v=20261123b"></script>
+  <script src="poses-standing.js?v=20261123b"></script>
+  <script src="poses-sitting.js?v=20261123b"></script>
+  <script src="poses-kneeling.js?v=20261123b"></script>
+  <script src="poses-supine.js?v=20261123b"></script>
+  <script src="poses-prone.js?v=20261123b"></script>
+  <script src="poses-arm-support.js?v=20261123b"></script>
+  <script src="flows.js?v=20261123b"></script>
+  <script src="hold-time.js?v=20261123b"></script>
+  <script src="figure.js?v=20261123b"></script>
   <!-- progress.js remembers today's practice time and poses (weekly streak) -->
-  <script src="progress.js?v=20261207a"></script>
-  <!-- rewards.js: badges and personal bests. safety.js: notes for the limits
-       chosen in Settings. reminders.js: the calendar reminder. -->
-  <script src="rewards.js?v=20261207a"></script>
-  <script src="safety.js?v=20261207a"></script>
-  <script src="reminders.js?v=20261207a"></script>
+  <script src="progress.js?v=20261123b"></script>
   <!-- type="module" lets practice.js load MediaPipe from the internet (a CDN).
        practice.js also loads pose-check.js (the maths) and coach.js (the voice coach). -->
-  <script type="module" src="practice.js?v=20261207a"></script>
+  <script type="module" src="practice.js?v=20261123b"></script>
 </body>
 </html>

@@ -45,13 +45,6 @@ POSES.push(
     tint: "#F6E3D6",
     image: "images/virabhadrasana1.webp",
     view: "side",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "knee", level: "care", text: "Keep your front knee over your ankle. Make the stance shorter if it hurts." },
-      { limit: "back", level: "care", text: "Keep your back bend small." },
-      { limit: "shoulder", level: "care", text: "Keep your hands on your hips if your shoulders hurt." },
-      { limit: "balance", level: "care", text: "Make your stance wider if you wobble." }
-    ],
     safety: "Go gently if your knees, hips or back hurt. Keep the front knee over the ankle, not past the toes. If your shoulders are stiff, or you have high blood pressure or a heart problem, keep your hands on your hips. Keep your back heel down. Go gently if the bottom of your back (where it meets the hips) hurts.",
     steps: [
       { text: "Step one foot back, back toes turned out a little.",   waitFor: ["Legs apart"] },
@@ -99,13 +92,6 @@ POSES.push(
     tint: "#E3EEF8",
     image: "images/trikonasana.webp",
     view: "front",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Keep your back long. Bend your knee a little." },
-      { limit: "neck", level: "care", text: "Look forward if turning your head hurts your neck." },
-      { limit: "balance", level: "care", text: "Put your back against a wall if you wobble." },
-      { limit: "bloodpressure", level: "care", text: "Come up slowly." }
-    ],
     safety: "Only lean as far as feels comfortable; a hand on the shin is fine. Go gently if your back, hips or neck hurt, and look forward instead of up if your neck is sore. Keep your front knee soft, not pushed back, and stop if you feel anything inside the knee.",
     steps: [
       { text: "Face the camera and step your feet wide apart.",     waitFor: ["Legs apart", "Knees"] },
@@ -154,13 +140,6 @@ POSES.push(
     tint: "#E8F2E1",
     image: "images/uttanasana.webp",
     view: "side",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Bend your knees a lot. Rest your hands on your legs." },
-      { limit: "bloodpressure", level: "avoid", text: "Your head is below your heart. Skip it or use a chair." },
-      { limit: "knee", level: "care", text: "Keep a soft bend in your knees." },
-      { limit: "pregnancy", level: "care", text: "Keep your feet wide so your tummy has room." }
-    ],
     safety: "Bend your knees as much as you need. Skip it or go gently if you have back pain, feel dizzy, are pregnant or have high blood pressure. Come up slowly. If you have a back injury or weak bones (osteoporosis), fold only a little at first. With high blood pressure, stay only while your breathing is easy. With low blood pressure, come up very slowly.",
     steps: [
       { text: "Stand sideways to the camera, feet together.",       waitFor: ["Feet together"] },
@@ -207,13 +186,6 @@ POSES.push(
     tint: "#F3E6F2",
     image: "images/parsvottanasana.webp",
     view: "side",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Keep your back long. Put your hands on blocks or a chair." },
-      { limit: "bloodpressure", level: "avoid", text: "Your head is below your heart. Skip it or use a chair." },
-      { limit: "balance", level: "care", text: "Make your stance wider if you wobble." },
-      { limit: "pregnancy", level: "care", text: "Keep your hands on a chair. Don't squeeze your tummy." }
-    ],
     safety: "Keep a small bend in the front knee if the back of the leg pulls. Skip it or go gently if you have back pain, feel dizzy, are pregnant or have high blood pressure.",
     steps: [
       { text: "Stand sideways and step one foot back, toes turned out a little.", waitFor: ["Legs apart"] },
@@ -260,13 +232,6 @@ POSES.push(
     image: "images/ardhachandrasana.webp",
     view: "front",
     camera: "Leave plenty of room on both sides of you; this pose is wide.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "balance", level: "care", text: "Stand beside a wall and rest your hand on it." },
-      { limit: "knee", level: "care", text: "Keep your standing knee soft." },
-      { limit: "bloodpressure", level: "care", text: "Come up slowly if you feel dizzy." },
-      { limit: "pregnancy", level: "care", text: "Use a wall." }
-    ],
     safety: "Use a block, a thick book or a chair under your hand, and stand near a wall. Skip it or go gently if your balance is unsteady, or your hips, knees or back hurt. Look down or forward if your neck is sore.",
     steps: [
       { text: "Face the camera, lean over one leg like Triangle.",     waitFor: [] },
@@ -310,12 +275,6 @@ POSES.push(
     tint: "#E0F1EF",
     image: "images/garudasana.webp",
     view: "front",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "balance", level: "care", text: "Stand beside a wall. Just cross your arms if the legs are hard." },
-      { limit: "knee", level: "care", text: "Don't twist your knee. Skip the leg wrap if it hurts." },
-      { limit: "pregnancy", level: "care", text: "Keep a wall close." }
-    ],
     safety: "Stand near a wall or chair. If wrapping is hard, just cross your thigh and rest the toes on the floor. Go gently if your knees or shoulders hurt. Never force the wrap: if your hips are tight, the knees get twisted instead.",
     steps: [
       { text: "Face the camera and bend your knees a little.",        waitFor: ["Standing knee"] },
@@ -367,12 +326,6 @@ POSES.push(
     tint: "#F8E3EC",
     image: "images/utkatakonasana.webp",
     view: "front",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "knee", level: "care", text: "Point your knees over your toes. Don't go too deep." },
-      { limit: "back", level: "care", text: "Keep your back long." },
-      { limit: "balance", level: "care", text: "Lean your back on a wall if you wobble." }
-    ],
     safety: "Only bend as deep as feels comfortable for your knees. Skip it or go gently if your knees or hips hurt.",
     steps: [
       { text: "Face the camera and step your feet wide apart.",       waitFor: ["Wide legs"] },
@@ -413,13 +366,6 @@ POSES.push(
     tint: "#E8F0E0",
     image: "images/utthitahastapadangusthasana.webp",
     view: "side",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "balance", level: "care", text: "Use a wall. Hold your leg with a strap if you need to." },
-      { limit: "back", level: "care", text: "Bend the lifted knee if the back of your leg is tight." },
-      { limit: "knee", level: "care", text: "Keep your standing knee soft." },
-      { limit: "pregnancy", level: "care", text: "Use a wall." }
-    ],
     safety: "Bend the lifted knee if the back of your leg is tight, so your back can stay tall. You can hold your knee or use a strap instead of your toe. Stand near a wall if your balance is unsteady.",
     steps: [
       { text: "Stand tall, sideways to the camera.",                  waitFor: ["Upright"] },
@@ -464,14 +410,6 @@ POSES.push(
     tint: "#F6E3EC",
     image: "images/natarajasana.webp",
     view: "side",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "balance", level: "care", text: "Use a wall. Hold it with one hand." },
-      { limit: "back", level: "avoid", text: "Skip the deep back bend if your back hurts." },
-      { limit: "knee", level: "care", text: "Keep your standing knee soft." },
-      { limit: "shoulder", level: "care", text: "Keep your front arm low if your shoulder hurts." },
-      { limit: "pregnancy", level: "avoid", text: "Skip this deep back bend." }
-    ],
     safety: "This is a hard balance: hold it for a few quiet breaths only. Don't pull hard on your foot, which can strain your knee and lower back; a strap around the foot helps. Stand near a wall or chair, and skip it if your back or knees hurt.",
     steps: [
       { text: "Stand tall, sideways to the camera.",                   waitFor: [] },
@@ -518,14 +456,6 @@ POSES.push(
     tint: "#F7EBD9",
     image: "images/virabhadrasana3.webp",
     view: "side",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "balance", level: "care", text: "Rest your hands on a wall or chair." },
-      { limit: "back", level: "care", text: "Keep your back long. Lift your leg only a little." },
-      { limit: "knee", level: "care", text: "Keep your standing knee soft." },
-      { limit: "bloodpressure", level: "care", text: "Come up slowly." },
-      { limit: "pregnancy", level: "care", text: "Use a wall or chair." }
-    ],
     safety: "If the back of your standing leg is tight, bend that knee a little instead of twisting your hips. Keep both hips level, facing the floor. Your hands on a chair or a wall make it easier.",
     steps: [
       { text: "Stand tall, sideways to the camera.",                waitFor: [] },
@@ -567,13 +497,6 @@ POSES.push(
     tint: "#E2ECF7",
     image: "images/utthitaparsvakonasana.webp",
     view: "front",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "knee", level: "care", text: "Keep your front knee over your ankle." },
-      { limit: "neck", level: "care", text: "Look forward if turning your head hurts your neck." },
-      { limit: "back", level: "care", text: "Rest your lower arm on your leg or a block." },
-      { limit: "pregnancy", level: "care", text: "Keep your stance wide." }
-    ],
     safety: "Keep your front knee pointing over your toes, not falling inward. Rest your forearm on your thigh if your hand can't reach the floor. Go gently if your knees, hips or neck hurt, and look forward if your neck is sore.",
     steps: [
       { text: "Face the camera and step your feet wide apart.",   waitFor: [] },
@@ -622,14 +545,6 @@ POSES.push(
     tint: "#EFE4F6",
     image: "images/parivrttaparsvakonasana.webp",
     view: "side",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Twist gently. Skip it if your back hurts." },
-      { limit: "pregnancy", level: "avoid", text: "Skip deep twists." },
-      { limit: "knee", level: "care", text: "Keep your front knee over your ankle." },
-      { limit: "balance", level: "care", text: "Make your stance wider if you wobble." },
-      { limit: "neck", level: "care", text: "Look down if turning your head hurts." }
-    ],
     safety: "Twist gently and never use your arms to force the twist further: let it come from your middle back. Put your back knee down on a blanket to make it easier. Skip it if your back or neck hurts, or if you are pregnant.",
     steps: [
       { text: "Stand sideways and step one foot far back.",           waitFor: [] },
@@ -678,14 +593,6 @@ POSES.push(
     tint: "#E1F2EE",
     image: "images/parivrttatrikonasana.webp",
     view: "side",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Twist gently. Put your hand on a block." },
-      { limit: "pregnancy", level: "avoid", text: "Skip deep twists." },
-      { limit: "balance", level: "care", text: "Make your stance wider if you wobble." },
-      { limit: "bloodpressure", level: "care", text: "Come up slowly." },
-      { limit: "knee", level: "care", text: "Keep a soft bend in your front knee." }
-    ],
     safety: "Put your lower hand on a block, a thick book or your shin if the floor is far away. Twist from your middle back and keep your hips level. Skip it if your back hurts or your balance is unsteady.",
     steps: [
       { text: "Stand sideways and step one foot back.",              waitFor: ["Legs apart"] },
@@ -730,13 +637,6 @@ POSES.push(
     tint: "#F4EFE0",
     image: "images/prasaritapadottanasana.webp",
     view: "front",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Bend your knees. Rest your hands on blocks or a chair." },
-      { limit: "bloodpressure", level: "avoid", text: "Your head is below your heart. Skip it or use a chair." },
-      { limit: "knee", level: "care", text: "Don't lock your knees." },
-      { limit: "pregnancy", level: "care", text: "Keep your hands on a chair." }
-    ],
     safety: "Your head is lower than your heart here, so come up slowly. Skip it if you have high or low blood pressure or feel dizzy. Bend your knees a little if the backs of your legs pull.",
     steps: [
       { text: "Face the camera and step your feet wide apart.", waitFor: ["Legs apart"] },
@@ -776,13 +676,6 @@ POSES.push(
     tint: "#EDE6DC",
     image: "images/upavesasana.webp",
     view: "front",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "knee", level: "care", text: "Sit on a block or hold a wall. Skip it if your knees hurt." },
-      { limit: "balance", level: "care", text: "Hold a wall or chair." },
-      { limit: "bloodpressure", level: "care", text: "Come up slowly." },
-      { limit: "back", level: "care", text: "Keep your back long." }
-    ],
     safety: "If your heels lift, put a folded blanket under them, but also practise without it so your feet get stronger. Go gently if your knees hurt; sitting on a low block makes it easier.",
     steps: [
       { text: "Face the camera, feet a little wider than your hips.", waitFor: [] },

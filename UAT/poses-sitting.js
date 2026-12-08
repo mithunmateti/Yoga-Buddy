@@ -43,11 +43,6 @@ POSES.push(
     image: "images/sukhasana.webp",
     view: "front",
     camera: "Put the camera low, about chest height when you sit, and 2 metres away.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "knee", level: "care", text: "Sit on a cushion so your knees are lower than your hips." },
-      { limit: "back", level: "care", text: "Sit against a wall if your back tires." }
-    ],
     safety: "Sit on a folded blanket if your hips or knees feel tight. If your knees hurt, stretch your legs out or sit on a chair instead.",
     steps: [
       { text: "Sit on the floor, facing the camera.",               waitFor: [] },
@@ -88,11 +83,6 @@ POSES.push(
     image: "images/dandasana.webp",
     view: "side",
     camera: "Put the camera low, about chest height when you sit, and 2 metres away.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Sit on a folded blanket if your back rounds." },
-      { limit: "wrist", level: "care", text: "Rest your hands on your legs if your wrists hurt." }
-    ],
     safety: "If your back rounds or your hamstrings feel tight, sit on a folded blanket and bend your knees a little. Skip it if your lower back hurts.",
     steps: [
       { text: "Sit on the floor, sideways to the camera.",            waitFor: [] },
@@ -134,13 +124,6 @@ POSES.push(
     image: "images/paschimottanasana.webp",
     view: "side",
     camera: "Put the camera low, about chest height when you sit, and 2 metres away.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Bend your knees. Fold only as far as is easy." },
-      { limit: "bloodpressure", level: "care", text: "Come up slowly." },
-      { limit: "pregnancy", level: "care", text: "Keep your legs wide so your tummy has room." },
-      { limit: "neck", level: "care", text: "Keep your head relaxed." }
-    ],
     safety: "Fold only as far as feels comfortable and bend your knees if you need to. Skip it if you have a back injury or sciatica, or if you are pregnant.",
     steps: [
       { text: "Sit sideways to the camera, legs straight in front.",  waitFor: ["Legs on floor"] },
@@ -178,12 +161,6 @@ POSES.push(
     image: "images/janusirsasana.webp",
     view: "side",
     camera: "Put the camera low, about chest height when you sit, and 2 metres away.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Fold only as far as is easy. Keep your back long." },
-      { limit: "knee", level: "care", text: "Put a cushion under your bent knee." },
-      { limit: "pregnancy", level: "care", text: "Keep space for your tummy. Don't fold deep." }
-    ],
     safety: "Never force your head down to the knee; fold only as far as is comfortable. If the bent knee hurts or floats up, put a cushion under it, or skip this pose. Go gently with a back injury.",
     steps: [
       { text: "Sit sideways to the camera, legs straight in front.",   waitFor: [] },
@@ -222,13 +199,6 @@ POSES.push(
     image: "images/ardhamatsyendrasana.webp",
     view: "front",
     camera: "Put the camera low, about chest height when you sit, and 2 metres away.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Twist gently. Skip it if your back hurts." },
-      { limit: "pregnancy", level: "avoid", text: "Skip deep twists." },
-      { limit: "knee", level: "care", text: "Keep the bent leg easy. Skip it if your knee hurts." },
-      { limit: "neck", level: "care", text: "Look forward if turning your head hurts." }
-    ],
     safety: "Twist gently and only as far as is comfortable, keeping your back tall. Skip it if you have a back or disc problem, or if you are pregnant.",
     steps: [
       { text: "Sit facing the camera with your legs in front.",            waitFor: [] },
@@ -272,12 +242,6 @@ POSES.push(
     image: "images/chairraisedarms.webp",
     view: "side",
     camera: "Use a steady chair without wheels. Put the camera about chest height when you sit, 2 metres away.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "shoulder", level: "care", text: "Raise your arms only as high as is easy." },
-      { limit: "neck", level: "care", text: "Keep your head level." },
-      { limit: "bloodpressure", level: "care", text: "Lower your arms if you feel dizzy." }
-    ],
     safety: "Use a steady chair without wheels. Raise your arms only as high as is comfortable; keep them lower if your shoulders hurt.",
     steps: [
       { text: "Sit tall on a chair, sideways to the camera.",       waitFor: ["Back"] },
@@ -317,12 +281,6 @@ POSES.push(
     image: "images/chairforwardbend.webp",
     view: "side",
     camera: "Use a steady chair without wheels. Put the camera about chest height when you sit, 2 metres away.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Lean forward only a little. Rest your hands on your legs." },
-      { limit: "bloodpressure", level: "care", text: "Come up slowly." },
-      { limit: "pregnancy", level: "care", text: "Open your knees to give your tummy room." }
-    ],
     safety: "Use a steady chair without wheels and come up slowly. Skip it if you have a back injury, glaucoma or high blood pressure, or feel dizzy.",
     steps: [
       { text: "Sit on a chair, sideways to the camera.",            waitFor: [] },
@@ -357,13 +315,6 @@ POSES.push(
     image: "images/navasana.webp",
     view: "side",
     camera: "Put the camera low, near the floor, and sit sideways to it.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Bend your knees and keep your back long." },
-      { limit: "pregnancy", level: "avoid", text: "Skip this one." },
-      { limit: "bloodpressure", level: "care", text: "Keep breathing. Don't hold your breath." },
-      { limit: "neck", level: "care", text: "Keep your head in line with your back." }
-    ],
     safety: "Keep your knees bent if your belly or back feels strained. Skip it if you have back pain or are pregnant.",
     steps: [
       { text: "Sit on the floor, sideways to the camera.",           waitFor: [] },

@@ -94,11 +94,6 @@ const POSES = [
     tint: "#F3ECE0",               // the pose's own soft colour (cards, guide)
     image: "images/tadasana.webp",
     view: "front",                  // "front" = face the camera, "side" = turn sideways
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "balance", level: "care", text: "Stand next to a wall at first." },
-      { limit: "bloodpressure", level: "care", text: "Stand up slowly. Sit down if you feel dizzy." }
-    ],
     safety: "If you get headaches, sleep badly or have low blood pressure, don't stand still for too long. Come down off your toes if you wobble.",
     // Steps follow the Common Yoga Protocol (Ministry of AYUSH) version of Tadasana.
     steps: [
@@ -141,12 +136,6 @@ const POSES = [
     tint: "#E1F0E8",
     image: "images/vrikshasana.webp",
     view: "front",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "balance", level: "care", text: "Stand beside a wall and keep a hand near it." },
-      { limit: "knee", level: "care", text: "Rest your foot on your ankle or calf, never on your knee." },
-      { limit: "pregnancy", level: "care", text: "Keep a wall or chair close." }
-    ],
     safety: "Never press your foot on your knee. If you get dizzy or have a balance problem, stand next to a wall.",
     // Steps follow the Common Yoga Protocol (Ministry of AYUSH) version.
     steps: [
@@ -189,11 +178,6 @@ const POSES = [
     tint: "#F8E4DC",
     image: "images/virabhadrasana2.webp",
     view: "front",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "knee", level: "care", text: "Keep your front knee over your ankle. Make the stance shorter if it hurts." },
-      { limit: "shoulder", level: "care", text: "Lower your arms a little if your shoulders feel tired." }
-    ],
     safety: "Keep your front knee over your ankle, pointing the same way as your toes. Keep the outer edge of your back foot pressing down. Go gently if your knees or hips hurt.",
     // DRAFT steps written by Claude. Advaith Sai, please check and edit.
     steps: [
@@ -235,12 +219,6 @@ const POSES = [
     tint: "#ECE6F5",
     image: "images/utkatasana.webp",
     view: "side",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "knee", level: "care", text: "Bend only a little. Stop if your knees hurt." },
-      { limit: "back", level: "care", text: "Keep your back long. Come up a bit if it pinches." },
-      { limit: "shoulder", level: "care", text: "Keep your hands on your hips if your shoulders hurt." }
-    ],
     safety: "Keep your knees pointing straight ahead over your toes, never twisting: bent knees are easy to hurt. Go gently if your knees or back hurt.",
     // DRAFT steps written by Claude. Advaith Sai, please check and edit.
     steps: [
@@ -285,12 +263,6 @@ const POSES = [
     image: "images/bhujangasana.webp",
     view: "side",
     // DRAFT steps written by Claude. Advaith Sai, please check and edit.
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "back", level: "care", text: "Lift only a little. Keep your hips down." },
-      { limit: "wrist", level: "care", text: "Press lightly. Don't put your weight on your hands." },
-      { limit: "pregnancy", level: "avoid", text: "Skip lying on your tummy." }
-    ],
     steps: [
       { text: "Place your camera low, then lie on your stomach sideways to it.",  waitFor: ["Legs on floor"] },
       { text: "Keep your legs straight and feet together.",                       waitFor: ["Knees"] },
@@ -350,15 +322,6 @@ const POSES = [
     rounds: 2,   // the number chosen on the guide screen replaces this (hold-time.js)
     roundNote: "One round is the 12 positions, one after another. Round 1 steps back with your right leg, round 2 with your left, and so on. Yoga Buddy's voice will guide you. 🔊",
     camera: "Leave room in front of you and behind you, stand about 2.5 metres from the camera, and put the camera low (about waist height) so it can see your hands and feet in every position.",
-    // Care notes for the "Look after my body" setting (safety.js reads these)
-    cautions: [
-      { limit: "wrist", level: "care", text: "Go to your knees or skip Downward Dog if your wrists hurt." },
-      { limit: "back", level: "care", text: "Move slowly. Skip the back bends if your back hurts." },
-      { limit: "bloodpressure", level: "avoid", text: "Skip this flow. Your head goes below your heart." },
-      { limit: "pregnancy", level: "avoid", text: "Skip this flow. Ask your doctor for gentle poses." },
-      { limit: "knee", level: "care", text: "Keep your knees soft when you step." },
-      { limit: "shoulder", level: "care", text: "Keep your arms low if your shoulders hurt." }
-    ],
     safety: "Move slowly and rest whenever you need to. Skip Cobra and Downward Dog if your wrists, back or shoulders hurt, or if you are pregnant or have high blood pressure. If you are not sure, ask a doctor first.",
     positions: [
       {
