@@ -179,7 +179,7 @@ const POSES = [
     image: "images/virabhadrasana2.webp",
     view: "front",
     safety: "Keep your front knee over your ankle, pointing the same way as your toes. Keep the outer edge of your back foot pressing down. Go gently if your knees or hips hurt.",
-    // DRAFT steps written by Claude. Advaith Sai, please check and edit.
+    // DRAFT steps written by Claude. Please check and edit.
     steps: [
       { text: "Stand with your feet wide apart.",            waitFor: [] },
       { text: "Turn one foot out to the side.",              waitFor: [] },
@@ -220,7 +220,7 @@ const POSES = [
     image: "images/utkatasana.webp",
     view: "side",
     safety: "Keep your knees pointing straight ahead over your toes, never twisting: bent knees are easy to hurt. Go gently if your knees or back hurt.",
-    // DRAFT steps written by Claude. Advaith Sai, please check and edit.
+    // DRAFT steps written by Claude. Please check and edit.
     steps: [
       { text: "Stand with feet together, sideways to the camera.",       waitFor: ["Feet together"] },
       { text: "Raise your arms straight up beside your ears.",           waitFor: ["Arms"] },
@@ -262,7 +262,7 @@ const POSES = [
     tint: "#E2EDF6",
     image: "images/bhujangasana.webp",
     view: "side",
-    // DRAFT steps written by Claude. Advaith Sai, please check and edit.
+    // DRAFT steps written by Claude. Please check and edit.
     steps: [
       { text: "Place your camera low, then lie on your stomach sideways to it.",  waitFor: ["Legs on floor"] },
       { text: "Keep your legs straight and feet together.",                       waitFor: ["Knees"] },
