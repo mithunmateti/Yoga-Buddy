@@ -195,7 +195,7 @@ const POSES = [
       { limit: "shoulder", level: "care", text: "Lower your arms a little if your shoulders feel tired." }
     ],
     safety: "Keep your front knee over your ankle, pointing the same way as your toes. Keep the outer edge of your back foot pressing down. Go gently if your knees or hips hurt.",
-    // DRAFT steps written by Claude. Advaith Sai, please check and edit.
+    // DRAFT steps written by Claude. Please check and edit.
     steps: [
       { text: "Stand with your feet wide apart.",            waitFor: [] },
       { text: "Turn one foot out to the side.",              waitFor: [] },
@@ -242,7 +242,7 @@ const POSES = [
       { limit: "shoulder", level: "care", text: "Keep your hands on your hips if your shoulders hurt." }
     ],
     safety: "Keep your knees pointing straight ahead over your toes, never twisting: bent knees are easy to hurt. Go gently if your knees or back hurt.",
-    // DRAFT steps written by Claude. Advaith Sai, please check and edit.
+    // DRAFT steps written by Claude. Please check and edit.
     steps: [
       { text: "Stand with feet together, sideways to the camera.",       waitFor: ["Feet together"] },
       { text: "Raise your arms straight up beside your ears.",           waitFor: ["Arms"] },
@@ -284,7 +284,7 @@ const POSES = [
     tint: "#E2EDF6",
     image: "images/bhujangasana.webp",
     view: "side",
-    // DRAFT steps written by Claude. Advaith Sai, please check and edit.
+    // DRAFT steps written by Claude. Please check and edit.
     // Care notes for the "Look after my body" setting (safety.js reads these)
     cautions: [
       { limit: "back", level: "care", text: "Lift only a little. Keep your hips down." },
