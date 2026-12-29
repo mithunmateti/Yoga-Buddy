@@ -9,15 +9,20 @@
 //     export const GEMINI_KEY = "your key here";
 // That file is in .gitignore, so it never goes to GitHub.
 //
-// Before putting a key on a public website, restrict it to the site's
-// address in Google AI Studio, because anyone can read a website's code.
+// Never put a key on a public website: anyone can read a website's code.
 // =============================================================
 
+// The key is only used on your own computer. On a public website it is never
+// loaded, so nobody can copy it and no camera photos are sent to Google.
+const onMyComputer = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+
 let key = "";
-try {
-  key = (await import("./gemini-key.local.js")).GEMINI_KEY;
-} catch (error) {
-  // no local file: no key
+if (onMyComputer) {
+  try {
+    key = (await import("./gemini-key.local.js")).GEMINI_KEY;
+  } catch (error) {
+    // no local file: no key
+  }
 }
 
 export const GEMINI_KEY = key;

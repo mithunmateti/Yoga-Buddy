@@ -6,3 +6,10 @@ gemini-key.local.js
 
 # The anatomy book (copyrighted, only for reading here)
 *.pdf
+
+# Project papers: they have our names in them, so they stay on this computer
+*.md
+
+# Other files with private keys or settings
+*.local.*
+.env*
