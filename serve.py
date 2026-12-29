@@ -22,4 +22,6 @@ class NoOldCopies(http.server.SimpleHTTPRequestHandler):
 # Serve the folder this file is in, wherever it is started from
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 print("Yoga Buddy is running at http://localhost:" + str(PORT) + "  (Ctrl + C to stop)")
-http.server.ThreadingHTTPServer(("", PORT), NoOldCopies).serve_forever()
+# "127.0.0.1" = only this computer can open it. (With "" anyone on the same
+# Wi-Fi could, and they could read the secret key in gemini-key.local.js.)
+http.server.ThreadingHTTPServer(("127.0.0.1", PORT), NoOldCopies).serve_forever()
